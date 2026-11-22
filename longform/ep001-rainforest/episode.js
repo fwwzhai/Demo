@@ -3,7 +3,7 @@
 (function (G) {
   const I = G.Ink, P = I.P, person = o => I.person({ ...o, s: (o.s || 1) * 1.55 }), text = I.text, line = I.line, shape = I.shape;
   const W = 1920, H = 1080, GY = 820;
-  const BOR = { cloth: '#b5653f' }, AMZ = { cloth: '#7d8a4a' }, YOU = { outfit: 'tee' };
+  const BOR = { cloth: '#c8642a', pack: true }, AMZ = { cloth: '#7d8a4a', hair: '#3a2a20' }, YOU = { outfit: 'tee' };
   const cap = (t, y = 1040) => text(W / 2, y, t, { size: 54, fill: '#fffaf0', stroke: '#2a1c13', sw: 10, ls: 3 });
   const tag = (t, x, y, sz = 40) => text(x, y, t, { size: sz, fill: '#fffaf0', stroke: '#2a1c13', sw: 8 });
   const chapter = (hh, mm, t1, t2) => () => P.sky(W, H, '#efe0c4') + P.clock(560, 520, 210, hh, mm) + text(1240, 470, t1, { size: 150 }) + text(1240, 600, t2, { size: 70, fill: '#b5653f' });
@@ -31,7 +31,7 @@
       sc: () => P.panel(40, 60, 900, 820, borneoDawn() + person({ x: 480, y: 860, s: 1.1, face: { eyes: 'oval', mouth: 'flat', brows: 'up', look: 6 }, ...BOR }), { label: 'BORNEO' })
         + P.panel(980, 60, 900, 820, amazonRiver().replace(/translate\(/, 'translate(') + person({ x: 1420, y: 860, s: 1.1, flip: true, face: { eyes: 'oval', mouth: 'flat', brows: 'up', look: 6 }, ...AMZ }), { label: 'AMAZON' }) },
     { vo: "This is what ancient rainforest people actually did all day.",
-      sc: () => forest() + P.mist(W, 300) + text(W / 2, 360, 'A DAY IN THE', { size: 90 }) + text(W / 2, 500, 'ANCIENT RAINFOREST', { size: 150, fill: '#b5653f', stroke: '#2a1c13', sw: 6 }) + person({ x: 700, y: 960, s: .9, pose: 'wave', face: { eyes: 'oval', mouth: 'smile' }, ...BOR }) + person({ x: 1220, y: 960, s: .9, pose: 'wave', flip: true, face: { eyes: 'oval', mouth: 'smile' }, ...AMZ }), sfx: 'ding' },
+      sc: () => forest() + P.mist(W, 300) + text(W / 2, 220, 'CURIOUS ANYWAY', { size: 56, font: 'Fredoka', fill: '#7a4e34', ls: 6 }) + text(W / 2, 360, 'A DAY IN THE', { size: 90 }) + text(W / 2, 500, 'ANCIENT RAINFOREST', { size: 150, fill: '#f4c35e', stroke: '#2a1c13', sw: 6 }) + person({ x: 700, y: 960, s: .9, pose: 'wave', face: { eyes: 'oval', mouth: 'smile' }, ...BOR }) + person({ x: 1220, y: 960, s: .9, pose: 'wave', flip: true, face: { eyes: 'oval', mouth: 'smile' }, ...AMZ }), sfx: 'ding' },
 
     // ---------- 6 AM ----------
     { vo: "Six a.m. Wake up.", sc: chapter(6, 0, '6:00 AM', 'WAKE UP'), sfx: 'whoosh' },
@@ -167,19 +167,19 @@
       ].map(([inner, lab], i) => P.panel(60 + (i % 2) * 920, 40 + Math.floor(i / 2) * 520, 880, 440, `<g transform="translate(${60 + (i % 2) * 920} ${40 + Math.floor(i / 2) * 520}) scale(.4583)">${inner}</g>`) + tag(lab, 500 + (i % 2) * 920, 440 + Math.floor(i / 2) * 520, 48)).join('') },
     { vo: "Scientists now argue that humans have been living in, and shaping, tropical forests for at least forty-five thousand years. Which matters today. Protecting these forests also means respecting the people who have always known how to live in them.",
       sc: card('The deep human prehistory of global tropical forests and its relevance for modern conservation', 'Roberts et al. · Nature Plants · 2017') },
-    { vo: "Next time: why ancient people feared tigers more than anything. All sources are in the description. See you there.",
+    { vo: "Next time: why ancient people feared tigers more than anything. All sources are in the description. Stay curious... and ask anyway.",
       sc: () => P.sky(W, H, '#1f3350') + P.stars(W, 400) + P.bush(1300, 760, 900, 500, '#244c3c') + P.eyesInDark(1240, 560, 1.4) + P.ground(W, H, 820, '#6b5636') + P.fire(700, 900, 1) + person({ x: 420, y: 940, s: 1.2, pose: 'panic', face: { eyes: 'wide', mouth: 'open', brows: 'worried', look: 8 }, sweat: true, ...BOR }) + text(W - 80, 160, 'NEXT: TIGERS?!', { size: 110, anchor: 'end', fill: '#ffd23a', stroke: '#111', sw: 12, font: 'Permanent Marker' }), sfx: 'boom' },
   ];
   function circle0() { return ''; }
 
   // thumbnail (1280x720)
-  const THUMB = () => {
-    let s = P.forest(1280 * 1.5, 720 * 1.5, 900);
-    s = `<g transform="scale(.6667)">${s}</g>`;
-    s += P.biawak(560, 700, .9) + P.fish(705, 680, .9);
-    s += person({ x: 230, y: 700, s: .95, pose: 'hold', face: { eyes: 'wide', mouth: 'open', brows: 'worried', look: 10 }, prop: { svg: P.nut(0, 0, .6) + P.skull(0, -44, .55) }, ...BOR });
-    s += person({ x: 1080, y: 700, s: .95, pose: 'blow', prop: 'blowpipe', flip: true, face: { eyes: 'half', mouth: 'flat', brows: 'angry', look: 8 }, ...AMZ });
-    s += text(640, 130, 'ALL DAY?', { size: 140, fill: '#ffd23a', stroke: '#111', sw: 16, font: 'Permanent Marker', rot: -2 });
+  const THUMB = () => {   // brand style: stacked caps, white + ochre, host on the right
+    let s = `<g transform="scale(.6667)">${P.forest(1920, 1080, 900, { sky: '#f3d9a4' })}</g>` + P.sun(980, 120, 50);
+    s += P.biawak(560, 690, .8) + P.fish(700, 672, .8);
+    s += person({ x: 1060, y: 700, s: .95, pose: 'think', face: { eyes: 'oval', mouth: 'flat', brows: 'up', look: -6 }, ...BOR });
+    s += P.nut(1180, 300, 1.1) + P.skull(1180, 230, 1);
+    const T = (t, y, sz, fill) => text(50, y, t, { size: sz, fill, stroke: '#2b1d14', sw: 14, anchor: 'start', font: 'Luckiest Guy', ls: 2, rot: -3 });
+    s += T('WHAT DID', 150, 92, '#fffdf8') + T('RAINFOREST', 268, 124, '#f4c35e') + T('PEOPLE DO', 374, 92, '#fffdf8') + T('ALL DAY?', 500, 132, '#f4c35e');
     return s;
   };
   G.EP = { ROWS, THUMB, W, H, title: 'What Did Ancient Rainforest People Actually Do All Day? (Borneo vs Amazon)' };

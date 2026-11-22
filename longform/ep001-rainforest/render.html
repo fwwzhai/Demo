@@ -2,7 +2,7 @@
 <body><canvas id="c" width="1920" height="1080"></canvas><script>
 // Ken Burns player: frames/rNNN.png (2880x1620) + timeline.json. renderAt(t) -> draws; frameJpeg(t) -> dataURL
 const c = document.getElementById('c'), x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
-let TL, IMG = [];
+let TL, IMG = [], LOGO = new Image(); LOGO.src = '../brand/logo-mark.png';
 const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
 function draw(i, p, a = 1) {
   const r = TL[i], im = IMG[i], S = im.width / 1920, cam = r.cam || {};
@@ -16,9 +16,10 @@ window.renderAt = t => {
   let i = TL.findIndex(r => t < r.start + r.dur); if (i < 0) i = TL.length - 1;
   const r = TL[i], p = Math.min(1, Math.max(0, (t - r.start) / r.dur)), XF = .16;
   if (i > 0 && t - r.start < XF) { draw(i - 1, 1); draw(i, p, (t - r.start) / XF); } else draw(i, p);
+  x.globalAlpha = .88; x.drawImage(LOGO, 1920 - 132, 1080 - 132, 104, 104); x.globalAlpha = 1;
 };
 window.frameJpeg = t => { renderAt(t); return c.toDataURL('image/jpeg', .9); };
 fetch('timeline.json').then(r => r.json()).then(async tl => { TL = tl;
   IMG = await Promise.all(tl.map((_, i) => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames/r${String(i).padStart(3, '0')}.png`; })));
-  window.READY = true; if (!/render=1/.test(location.search)) { const t0 = performance.now(); (function loop() { renderAt((performance.now() - t0) / 1000); requestAnimationFrame(loop); })(); } });
+  await LOGO.decode(); window.READY = true; if (!/render=1/.test(location.search)) { const t0 = performance.now(); (function loop() { renderAt((performance.now() - t0) / 1000); requestAnimationFrame(loop); })(); } });
 </script></body></html>

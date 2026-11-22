@@ -5,9 +5,9 @@
     clean: { name: 'A · Clean Ink', paper: '#ffffff', ink: '#141414', lw: 3.6, amp: 1.6, dbl: false, wash: false, grain: 0,
       font: 'Patrick Hand', sky: '#bfdde9', ground: '#dcbc72', grass: '#8fb35a', water: '#6aa6c8', wood: '#a7774a', thatch: '#c99b52',
       leaf: '#5f9a48', skin: '#ffffff', cloth: '#a0673a', cloth2: '#d8c39a', hair: '#3a2416', fire: '#f39a2b', accent: '#e23b2e' },
-    kopi: { name: 'B · Kopi Paper', paper: '#f4e9d8', ink: '#2a1c13', lw: 3.2, amp: 2.2, dbl: false, wash: true, grain: .22,
-      font: 'Gochi Hand', sky: '#cfe0dc', ground: '#e2c48a', grass: '#9bb36a', water: '#7fa9b8', wood: '#9a6b44', thatch: '#c8a060',
-      leaf: '#6f9a5a', skin: '#fffaf0', cloth: '#b5653f', cloth2: '#e0c9a0', hair: '#2a1c13', fire: '#e98a2c', accent: '#c4402c' },
+    kopi: { name: 'B · Kopi Paper (Curious Anyway)', paper: '#f8f3e6', ink: '#2b1d14', lw: 3.2, amp: 2.2, dbl: false, wash: true, grain: .18, round: true,
+      font: 'Gochi Hand', sky: '#cfe3e6', ground: '#e2c48a', grass: '#8fae6a', water: '#7fa9b8', wood: '#7a4e34', thatch: '#c8a060',
+      leaf: '#6b8f5b', skin: '#fffdf8', cloth: '#c8642a', cloth2: '#e0c9a0', hair: '#7a4e34', fire: '#e98a2c', accent: '#c4402c', ochre: '#f4c35e' },
     marker: { name: 'C · Bold Marker', paper: '#fffdf6', ink: '#1e1a2b', lw: 6, amp: 1.2, dbl: true, wash: false, grain: 0,
       font: 'Permanent Marker', sky: '#7fc4e8', ground: '#f5b544', grass: '#367c68', water: '#2f7fb5', wood: '#9b5a35', thatch: '#e3a33b',
       leaf: '#367c68', skin: '#ffffff', cloth: '#e76f51', cloth2: '#f4e9d8', hair: '#1e1a2b', fire: '#f5b544', accent: '#e76f51' },
@@ -96,7 +96,7 @@
     const ink = S.ink, e = f.eyes || 'oval', m = f.mouth || 'flat', b = f.brows || 'none', lx = -18 + (f.look || 0), rx = 16 + (f.look || 0), ey = -246;
     let s = '';
     const oval = (x, rx_, ry_) => `<ellipse cx="${x}" cy="${ey}" rx="${rx_}" ry="${ry_}" fill="${ink}" transform="rotate(${n2() * 4} ${x} ${ey})"/>`;
-    if (e === 'oval') s += oval(lx, 4.2, 7.5) + oval(rx, 4.2, 7.5);
+    if (e === 'oval') s += S.round ? oval(lx, 5, 5.4) + oval(rx, 5, 5.4) : oval(lx, 4.2, 7.5) + oval(rx, 4.2, 7.5);
     if (e === 'wide') s += circle(lx, ey, 12, 13, '#fff', { w: 2.4, wash: false }) + circle(rx, ey, 12, 13, '#fff', { w: 2.4, wash: false }) + `<circle cx="${lx + (f.look || 0) * .3}" cy="${ey + 1}" r="3.5" fill="${ink}"/><circle cx="${rx + (f.look || 0) * .3}" cy="${ey + 1}" r="3.5" fill="${ink}"/>`;
     if (e === 'closed') s += line([[lx - 8, ey], [lx, ey + 4], [lx + 8, ey]], { w: 3, single: 1 }) + line([[rx - 8, ey], [rx, ey + 4], [rx + 8, ey]], { w: 3, single: 1 });
     if (e === 'half') s += line([[lx - 8, ey], [lx + 8, ey]], { w: 3, single: 1 }) + line([[rx - 8, ey], [rx + 8, ey]], { w: 3, single: 1 }) + oval(lx + 2, 3.6, 3.4).replace(`cy="${ey}"`, `cy="${ey + 4}"`) + oval(rx + 2, 3.6, 3.4).replace(`cy="${ey}"`, `cy="${ey + 4}"`);
@@ -129,6 +129,7 @@
     if (o.prop === 'bow') back = line([[armL.end[0] - 10, armL.end[1] - 70], [armL.end[0] - 34, armL.end[1]], [armL.end[0] - 10, armL.end[1] + 70]], { w: S.lw * 1.2, col: '#7a5230' }) + line([[armL.end[0] - 10, armL.end[1] - 70], [armR.end[0], armR.end[1]], [armL.end[0] - 10, armL.end[1] + 70]], { w: 1.6, single: 1 }) + line([[armR.end[0], armR.end[1]], [armL.end[0] - 60, armL.end[1]]], { w: 2.6, single: 1 });
     if (o.prop && typeof o.prop === 'object') back = g(o.prop.svg, armR.end[0], armR.end[1], o.prop.s || 1);
     if (o.prop === 'spear') back = o.prop === 'spear' ? line([[armL.end[0] - 30, armL.end[1] + 60], [armR.end[0] + 70, armR.end[1] - 80]], { w: S.lw * 1.1, col: S.ink }) + shape([[armR.end[0] + 70, armR.end[1] - 80], [armR.end[0] + 62, armR.end[1] - 100], [armR.end[0] + 88, armR.end[1] - 104], [armR.end[0] + 82, armR.end[1] - 80]].map(([x, y]) => [x + 6, y + 4]), '#9a9a9a') : '';
+    if (o.pack) s += shape([[-58, -196], [-22, -196], [-20, -110], [-56, -110]], '#a8703e') + circle(-39, -206, 26, 18, '#c8915a', { w: S.lw * .9 }) + circle(-39, -206, 9, 7, '#a8703e', { w: 2.2 });
     // tunic: bark cloth with ragged hem + sash
     if (o.outfit === 'tee') {        // the modern "YOU": yellow tee, green shorts
       s += shape([[-28, -100], [28, -100], [32, -64], [4, -64], [0, -84], [-4, -64], [-32, -64]], o.shorts || '#367c68');
@@ -137,12 +138,12 @@
     } else {
       const hem = []; for (let i = 0; i <= 6; i++) hem.push([36 - i * 12, -84 + (i % 2 ? 9 : 0)]);
       s += shape([[-20, -184], [20, -184], [36, -84], ...hem.slice(1, -1), [-36, -84]], c);
-      s += line([[-24, -150], [27, -128]], { w: S.lw * .8, col: S.ink });
+      s += o.pack ? shape([[-22, -184], [-12, -184], [16, -92], [6, -90]], '#fffdf8', { w: S.lw * .7 }) : line([[-24, -150], [27, -128]], { w: S.lw * .8, col: S.ink });
       s += `<g opacity=".55">${line([[-6, -170], [-10, -140]], { w: 2, single: 1 })}${line([[8, -120], [4, -104]], { w: 2, single: 1 })}</g>`;
     }
     s += line(armL.pts) + line(armR.pts) + back;
     // head (egg: a bit taller than wide) + hair
-    s += circle(0, -234, 46, 52, o.skin || S.skin);
+    s += S.round ? circle(0, -232, 50, 50, o.skin || S.skin) : circle(0, -234, 46, 52, o.skin || S.skin);
     const hair = [], hc = o.hair || S.hair;
     for (let i = 0; i <= 16; i++) { const t = Math.PI * (1.02 + .96 * i / 16), rr = i % 2 ? 60 + R() * 10 : 47 + R() * 3; hair.push([Math.cos(t) * rr * 1.04, -240 + Math.sin(t) * rr * 1.04]); }
     hair.push([44, -246], [30, -258], [20, -248], [6, -262], [-8, -252], [-22, -262], [-34, -250], [-46, -244]);
@@ -198,6 +199,7 @@
   P.eyesInDark = (x, y, s = 1) => g(shape([[-26, 0], [0, -12], [26, 0], [0, 10]], '#ffd23a', { w: 2.6 }) + shape([[54, 0], [80, -12], [106, 0], [80, 10]], '#ffd23a', { w: 2.6 }) + `<ellipse cx="0" cy="-1" rx="3" ry="9" fill="${S.ink}"/><ellipse cx="80" cy="-1" rx="3" ry="9" fill="${S.ink}"/>`, x, y, s);
   P.caption = (W, y, str, o = {}) => text(W / 2, y, str, { size: o.size || 58, ls: 3, ...o });
   P.bubble = (x, y, w, h, str, tailX, tailY, o = {}) => shape([[x, y], [x + w, y], [x + w, y + h], [x + w * .35 + 30, y + h], [tailX, tailY], [x + w * .35, y + h], [x, y + h]], '#ffffff', { w: S.lw * .8 }) + text(x + w / 2, y + h / 2 + (o.size || 40) * .35, str, { size: o.size || 40 });
+  P.logo = (W, H, href) => `<image href="${href}" x="${W - 150}" y="${H - 150}" width="120" height="120" opacity=".9"/>`;
   P.mascot = (W, H) => g(circle(0, 0, 34, 38, S.skin, { w: 2.4 }) + `<ellipse cx="-11" cy="-6" rx="3" ry="5" fill="${S.ink}"/><ellipse cx="10" cy="-6" rx="3" ry="5" fill="${S.ink}"/>` + line([[-8, 14], [0, 18], [8, 14]], { w: 2.2, single: 1 })
     + shape([[30, 18], [54, 18], [50, 52], [34, 52]], '#c98a4b', { w: 2.2 }) + line([[36, 10], [40, 0]], { w: 1.6, single: 1 }) + line([[46, 10], [44, -2]], { w: 1.6, single: 1 }), W - 80, H - 70, 1);
 

@@ -1,4 +1,4 @@
-# Long-form channel (working title TBD): hand-drawn explainers, 8–12 min, 16:9
+# Curious Anyway (long-form channel, see BRAND.md): hand-drawn explainers, 8–12 min, 16:9
 
 Separate from the SOLUSI TAK PERLU shorts. Reference: Ink Explainer (analysed below). We take the *mechanics*, not the look.
 
