@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Banner</title>
+<style>@font-face{font-family:'Gochi Hand';src:url(../../assets/fonts/GochiHand.woff2)}@font-face{font-family:'Fredoka';src:url(../../assets/fonts/Fredoka.woff2)}body{margin:0}</style></head>
+<body><div class="f" id="banner"></div><script src="../ink.js"></script><script>
+// YouTube banner 2560x1440. Safe area (all devices): centre 1546x423 -> x 507..2053, y 508..931
+const { P, person, text, shape, line } = Ink, W = 2560, H = 1440, GY = 1000;
+document.getElementById('banner').innerHTML = Ink.frame('kopi', 42, W, H, () => {
+  let s = P.sky(W, H, '#cfe3e6') + P.sun(2250, 300, 70) + P.cloud(700, 300, 1.4) + P.cloud(1650, 240, 1.1);
+  s += P.jungle(W * 1.33, 760).replace(/<path/, '<path') ;
+  s = s + `<g transform="scale(1.333 1)">${''}</g>`;
+  s += P.ground(W, H, GY, '#e2c48a');
+  s += P.river(W, 1080, 1300);
+  s += P.bigtree(260, GY, 900, 60, 1.1) + P.palm(2380, GY + 20, 560, -40) + P.palm(2200, GY + 30, 460, 30);
+  s += P.biawak(2020, 1060, .8) + P.capybara(560, 1070, .7);
+  s += shape([[640, GY + 10], [700, 880], [860, 860], [960, 900], [1000, GY + 10]], '#a69580');          // rock
+  s += person({ x: 820, y: 900, s: 1.25, pose: 'think', face: { eyes: 'oval', mouth: 'smile', brows: 'flat', look: 8 }, cloth: '#c8642a', pack: true });
+  s += shape([[1090, 570], [1970, 556], [1985, 900], [1080, 912]], '#fffdf8', { fo: .92 });
+  s += text(1525, 700, 'Curious Anyway', { size: 118, font: 'Fredoka', fill: '#2b1d14', ls: 2 });
+  s += shape([[1230, 770], [1830, 762], [1822, 828], [1238, 834]], '#f4c35e', { w: 0, noline: 1 });
+  s += text(1525, 812, 'The fascinating answers to life’s curious questions', { size: 38 });
+  s += text(1525, 880, 'NEW VIDEO EVERY WEEK', { size: 38, fill: '#c8642a', ls: 6 });
+  return s;
+});
+window.READY = true;
+</script></body></html>
