@@ -79,6 +79,12 @@
     spear: { aL: [40, 95], aR: [30, 110], lL: [18, 2], lR: [-4, 10] },
     stretch: { aL: [165, 175], aR: [165, 175], lL: [8, 0], lR: [8, 0] },
     panic: { aL: [140, 120], aR: [140, 120], lL: [22, -10], lR: [14, 12] },
+    sit: { aL: [30, 40], aR: [30, 40], lL: [80, -150], lR: [80, -150] },
+    blow: { aL: [-20, -130], aR: [60, -150], lL: [6, 0], lR: [6, 0] },
+    bow: { aL: [95, 0], aR: [80, -150], lL: [14, 0], lR: [10, 0] },
+    hug: { aL: [110, -60], aR: [110, -60], lL: [20, 10], lR: [20, 10] },
+    hold: { aL: [14, 8], aR: [40, -110], lL: [6, 0], lR: [6, 0] },
+    think: { aL: [14, 8], aR: [30, -150], lL: [6, 0], lR: [6, 0] },
     run: { aL: [-40, -80], aR: [50, 100], lL: [-35, 20], lR: [45, -30] },
   };
   function limb(x, y, ang, L1, L2, side) {
@@ -117,21 +123,33 @@
     s += line(legL.pts) + line(legR.pts);
     s += line([legL.end, [legL.end[0] - 14, legL.end[1] + 1]]) + line([legR.end, [legR.end[0] + 14, legR.end[1] + 1]]);
     const armL = limb(-17, -172, P.aL, 44, 42, -1), armR = limb(17, -172, P.aR, 44, 42, 1);
-    const back = o.prop === 'spear' ? line([[armL.end[0] - 30, armL.end[1] + 60], [armR.end[0] + 70, armR.end[1] - 80]], { w: S.lw * 1.1, col: S.ink }) + shape([[armR.end[0] + 70, armR.end[1] - 80], [armR.end[0] + 62, armR.end[1] - 100], [armR.end[0] + 88, armR.end[1] - 104], [armR.end[0] + 82, armR.end[1] - 80]].map(([x, y]) => [x + 6, y + 4]), '#9a9a9a') : '';
+    let back = '';
+    if (o.prop === 'blowpipe') back = line([[-12, -214], [300, -226]], { w: S.lw * 1.6 }) + line([[-12, -214], [300, -226]], { w: S.lw * .6, col: '#c9a26a', single: 1 });
+    if (o.prop === 'phone') back = shape([[armR.end[0] - 12, armR.end[1] - 34], [armR.end[0] + 12, armR.end[1] - 34], [armR.end[0] + 12, armR.end[1] + 6], [armR.end[0] - 12, armR.end[1] + 6]], '#2b3b55', { w: 2.6 }) + `<rect x="${armR.end[0] - 8}" y="${armR.end[1] - 30}" width="16" height="30" fill="#bfe6ff" opacity=".9"/>`;
+    if (o.prop === 'bow') back = line([[armL.end[0] - 10, armL.end[1] - 70], [armL.end[0] - 34, armL.end[1]], [armL.end[0] - 10, armL.end[1] + 70]], { w: S.lw * 1.2, col: '#7a5230' }) + line([[armL.end[0] - 10, armL.end[1] - 70], [armR.end[0], armR.end[1]], [armL.end[0] - 10, armL.end[1] + 70]], { w: 1.6, single: 1 }) + line([[armR.end[0], armR.end[1]], [armL.end[0] - 60, armL.end[1]]], { w: 2.6, single: 1 });
+    if (o.prop && typeof o.prop === 'object') back = g(o.prop.svg, armR.end[0], armR.end[1], o.prop.s || 1);
+    if (o.prop === 'spear') back = o.prop === 'spear' ? line([[armL.end[0] - 30, armL.end[1] + 60], [armR.end[0] + 70, armR.end[1] - 80]], { w: S.lw * 1.1, col: S.ink }) + shape([[armR.end[0] + 70, armR.end[1] - 80], [armR.end[0] + 62, armR.end[1] - 100], [armR.end[0] + 88, armR.end[1] - 104], [armR.end[0] + 82, armR.end[1] - 80]].map(([x, y]) => [x + 6, y + 4]), '#9a9a9a') : '';
     // tunic: bark cloth with ragged hem + sash
-    const hem = []; for (let i = 0; i <= 6; i++) hem.push([36 - i * 12, -84 + (i % 2 ? 9 : 0)]);
-    s += shape([[-20, -184], [20, -184], [36, -84], ...hem.slice(1, -1), [-36, -84]], c);
-    s += line([[-24, -150], [27, -128]], { w: S.lw * .8, col: S.ink }) ;
-    s += `<g opacity=".55">${line([[-6, -170], [-10, -140]], { w: 2, single: 1 })}${line([[8, -120], [4, -104]], { w: 2, single: 1 })}</g>`;
+    if (o.outfit === 'tee') {        // the modern "YOU": yellow tee, green shorts
+      s += shape([[-28, -100], [28, -100], [32, -64], [4, -64], [0, -84], [-4, -64], [-32, -64]], o.shorts || '#367c68');
+      s += shape([[-22, -186], [22, -186], [44, -160], [32, -148], [26, -154], [27, -100], [-27, -100], [-26, -154], [-32, -148], [-44, -160]], o.cloth || '#f5b544');
+      s += line([[-9, -186], [0, -176], [9, -186]], { w: 2.2, single: 1 });
+    } else {
+      const hem = []; for (let i = 0; i <= 6; i++) hem.push([36 - i * 12, -84 + (i % 2 ? 9 : 0)]);
+      s += shape([[-20, -184], [20, -184], [36, -84], ...hem.slice(1, -1), [-36, -84]], c);
+      s += line([[-24, -150], [27, -128]], { w: S.lw * .8, col: S.ink });
+      s += `<g opacity=".55">${line([[-6, -170], [-10, -140]], { w: 2, single: 1 })}${line([[8, -120], [4, -104]], { w: 2, single: 1 })}</g>`;
+    }
     s += line(armL.pts) + line(armR.pts) + back;
     // head (egg: a bit taller than wide) + hair
-    s += circle(0, -234, 46, 52, S.skin);
+    s += circle(0, -234, 46, 52, o.skin || S.skin);
     const hair = [], hc = o.hair || S.hair;
     for (let i = 0; i <= 16; i++) { const t = Math.PI * (1.02 + .96 * i / 16), rr = i % 2 ? 60 + R() * 10 : 47 + R() * 3; hair.push([Math.cos(t) * rr * 1.04, -240 + Math.sin(t) * rr * 1.04]); }
     hair.push([44, -246], [30, -258], [20, -248], [6, -262], [-8, -252], [-22, -262], [-34, -250], [-46, -244]);
     s += shape(hair, hc, { w: S.lw * .9 });
     s += face(o.face);
     if (o.sweat) s += shape([[52, -270], [44, -250], [52, -244], [60, -250]], '#bfe6ff', { w: 2.4, single: 1 });
+    if (o.lie) return `<g transform="translate(${o.x} ${o.y}) rotate(${o.flip ? 90 : -90}) scale(${o.s || 1})">${s}</g>`;
     return g(s, o.x, o.y, o.s || 1, o.flip);
   }
 
@@ -183,6 +201,118 @@
   P.mascot = (W, H) => g(circle(0, 0, 34, 38, S.skin, { w: 2.4 }) + `<ellipse cx="-11" cy="-6" rx="3" ry="5" fill="${S.ink}"/><ellipse cx="10" cy="-6" rx="3" ry="5" fill="${S.ink}"/>` + line([[-8, 14], [0, 18], [8, 14]], { w: 2.2, single: 1 })
     + shape([[30, 18], [54, 18], [50, 52], [34, 52]], '#c98a4b', { w: 2.2 }) + line([[36, 10], [40, 0]], { w: 1.6, single: 1 }) + line([[46, 10], [44, -2]], { w: 1.6, single: 1 }), W - 80, H - 70, 1);
 
+  // ---------- EP001 rainforest kit ----------
+  let CLIP = 0;
+  P.bigtree = (x, y, h = 700, w = 60, crown = 1) => {   // giant rainforest tree with buttress roots
+    let s = shape([[x - w * 2.6, y], [x - w * .9, y - 60], [x - w * .55, y - h], [x + w * .55, y - h], [x + w * .9, y - 60], [x + w * 2.6, y], [x + w * .6, y - 18], [x, y - 8], [x - w * .6, y - 18]], S.wood);
+    for (let i = 1; i < 6; i++) s += line([[x - w * .3 + n2() * 6, y - h * i / 6], [x - w * .1, y - h * i / 6 - 30]], { w: 2, single: 1 });
+    if (crown) for (const [dx, dy, cw, ch] of [[-200, -40, 360, 170], [170, -30, 380, 180], [-20, -110, 420, 200], [-320, 30, 260, 120], [300, 40, 260, 120]]) s += P.bush(x + dx * crown, y - h + dy * crown, cw * crown, ch * crown, R() > .5 ? S.leaf : S.grass);
+    return s;
+  };
+  P.vine = (x, y1, y2) => line(Array.from({ length: 8 }, (_, i) => [x + Math.sin(i * 1.3) * 14, y1 + (y2 - y1) * i / 7]), { w: S.lw * .8, col: '#4c7a3c' });
+  P.fern = (x, y, s = 1) => { let f = ''; for (let i = 0; i < 5; i++) { const a = -2.6 + i * .45, L = 90 * s; f += shape([[x, y], [x + Math.cos(a) * L * .5 - 10, y + Math.sin(a) * L * .5], [x + Math.cos(a) * L, y + Math.sin(a) * L], [x + Math.cos(a) * L * .5 + 10, y + Math.sin(a) * L * .5 + 8]], S.grass, { w: S.lw * .7 }); } return f; };
+  P.forest = (W, H, gy, o = {}) => {                   // standard rainforest backdrop
+    let s = P.sky(W, H, o.sky || '#d6e4cf');
+    s += P.jungle(W, gy - 260).replace(/fill="#[0-9a-f]+"/g, m => m) ;
+    s += P.bigtree(240, gy, 760, 46, .9) + P.bigtree(1640, gy, 820, 52, .95);
+    s += P.ground(W, H, gy, o.ground || '#b99a62');
+    s += P.vine(420, 0, gy - 260) + P.vine(1480, 0, gy - 300);
+    s += P.fern(120, gy + 40) + P.fern(1800, gy + 30) + P.fern(980, gy + 60, .8);
+    return s;
+  };
+  P.mist = (W, y) => `<rect x="0" y="${y}" width="${W}" height="140" fill="#ffffff" opacity=".35"/>`;
+  P.cave = (W, H, gy) => {                              // big cave mouth (Niah-ish), we look out of the cave? no: we look INTO it
+    let s = `<rect width="${W}" height="${H}" fill="#3a2e26"/>`;
+    s += shape([[300, gy], [360, 420], [620, 240], [960, 200], [1300, 240], [1560, 420], [1620, gy]], '#d3e3d0', { noline: 1 });
+    s += P.jungle(W, gy - 10).replace(/<path/g, '<path opacity=".9"');
+    s += shape([[-20, -20], [W + 20, -20], [W + 20, gy + 40], [1620, gy + 40], [1560, 420], [1300, 240], [960, 200], [620, 240], [360, 420], [300, gy + 40], [-20, gy + 40]], '#8a7a66');
+    for (let i = 0; i < 9; i++) { const x = 560 + i * 95 + n2() * 20, yy = 222 + Math.abs(i - 4) * 14; s += shape([[x - 16, yy], [x + 16, yy], [x + 2, yy + 50 + R() * 40]], '#8a7a66', { w: S.lw * .8 }); }
+    for (let i = 0; i < 7; i++) s += line([[60 + i * 260, 80 + n2() * 40], [140 + i * 260, 100 + n2() * 60]], { w: 2, single: 1, col: '#5a4c40' });
+    s += P.ground(W, H, gy, '#9c8466');
+    return s;
+  };
+  P.bat = (x, y, s = 1) => g(shape([[-30, 0], [-16, -10], [-8, -2], [0, -8], [8, -2], [16, -10], [30, 0], [14, 4], [0, 8], [-14, 4]], '#2a1c13', { w: 2 }), x, y, s);
+  P.monkey = (x, y, s = 1, flip) => g(
+    line([[16, -20], [50, 10], [56, 60], [40, 80], [28, 70]], { w: S.lw * 1.3, col: '#6b4a2e' })
+    + circle(0, -20, 34, 40, '#8a6240') + circle(0, -78, 30, 28, '#8a6240') + circle(0, -72, 20, 17, '#e9cfa8', { w: 2.2 })
+    + `<ellipse cx="-8" cy="-80" rx="3" ry="5" fill="${S.ink}"/><ellipse cx="8" cy="-80" rx="3" ry="5" fill="${S.ink}"/>` + line([[-6, -64], [0, -62], [8, -66]], { w: 2.2, single: 1 })
+    + circle(-30, -84, 9, 9, '#e9cfa8', { w: 2 }) + circle(30, -84, 9, 9, '#e9cfa8', { w: 2 }), x, y, s, flip);
+  P.squirrel = (x, y, s = 1, flip) => g(shape([[10, 0], [30, -30], [40, -70], [26, -90], [10, -60], [0, -20]], '#b0703e') + circle(-6, -18, 18, 20, '#b0703e') + circle(-16, -42, 13, 12, '#b0703e') + `<circle cx="-20" cy="-44" r="2.6" fill="${S.ink}"/>`, x, y, s, flip);
+  P.pig = (x, y, s = 1, flip) => g(                    // bearded pig
+    shape([[-110, -30], [-80, -80], [10, -92], [80, -70], [118, -50], [140, -36], [138, -14], [100, -10], [60, 0], [-60, 0], [-104, -6]], '#a69580')
+    + [-70, -30, 40, 74].map(lx => line([[lx, -6], [lx + n2() * 4, 30]], { w: S.lw * 1.2 })).join('')
+    + shape([[134, -38], [150, -38], [150, -16], [134, -14]], '#d8b9a8', { w: 2.4 }) + `<circle cx="96" cy="-56" r="4" fill="${S.ink}"/>`
+    + Array.from({ length: 6 }, (_, i) => line([[96 + i * 6, -30], [92 + i * 6, -10]], { w: 2, single: 1, col: '#f4e9d8' })).join('')
+    + line([[-108, -40], [-124, -54], [-116, -60]], { w: 2.4, single: 1 }), x, y, s, flip);
+  P.capybara = (x, y, s = 1, flip) => g(              // the Amazon's resident "does nothing" animal
+    shape([[-120, -10], [-130, -70], [-90, -110], [40, -112], [100, -100], [140, -96], [150, -60], [140, -30], [100, -16], [60, 0], [-80, 0]], '#9a6b44')
+    + circle(108, -112, 10, 10, '#7a5230', { w: 2 }) + line([[96, -82], [116, -82]], { w: 3, single: 1 }) + `<circle cx="146" cy="-66" r="3.5" fill="${S.ink}"/>`
+    + [-80, -40, 50, 90].map(lx => line([[lx, -6], [lx, 18]], { w: S.lw * 1.2 })).join(''), x, y, s, flip);
+  P.biawakTag = '';
+  P.skull = (x, y, s = 1) => g(circle(0, 0, 22, 20, '#ffffff', { w: 2.4 }) + shape([[-12, 14], [12, 14], [10, 28], [-10, 28]], '#ffffff', { w: 2.2 }) + `<circle cx="-8" cy="0" r="5.5" fill="${S.ink}"/><circle cx="8" cy="0" r="5.5" fill="${S.ink}"/>`, x, y, s);
+  P.nut = (x, y, s = 1) => g(circle(0, 0, 30, 34, '#8a5a34') + line([[-14, -14], [-4, 18]], { w: 2, single: 1 }) + line([[10, -16], [14, 16]], { w: 2, single: 1 }), x, y, s);
+  P.yam = (x, y, s = 1) => g(shape([[-60, -10], [-20, -30], [40, -24], [70, 0], [40, 22], [-20, 26], [-58, 12]], '#c79a62') + [-30, 0, 30].map(i => line([[i, -20], [i + 6, 18]], { w: 2, single: 1, col: '#7a5230' })).join(''), x, y, s);
+  P.manioc = (x, y, s = 1) => g(shape([[-90, -6], [-40, -24], [40, -16], [110, 2], [40, 18], [-40, 22]], '#8a5a34') + shape([[-90, -6], [-60, -12], [-60, 12]], '#f4e9d8', { w: 2.4 }) + Array.from({ length: 4 }, (_, i) => line([[-30 + i * 30, -18], [-24 + i * 30, 16]], { w: 2, single: 1, col: '#5a3a22' })).join(''), x, y, s);
+  P.cacao = (x, y, s = 1) => g(shape([[-70, 0], [-40, -34], [20, -38], [70, -10], [74, 6], [20, 36], [-40, 32]], '#e3a33b') + [-40, -14, 12, 38].map(i => line([[i, -30], [i + 4, 30]], { w: 2.4, single: 1, col: '#9a5a20' })).join(''), x, y, s);
+  P.choc = (x, y, s = 1) => g(shape([[-60, -36], [60, -36], [60, 36], [-60, 36]], '#5a3424') + line([[-20, -36], [-20, 36]], { w: 2.2, single: 1 }) + line([[20, -36], [20, 36]], { w: 2.2, single: 1 }) + line([[-60, 0], [60, 0]], { w: 2.2, single: 1 }) + shape([[-64, 10], [64, 10], [64, 50], [-64, 50]], '#c4402c'), x, y, s);
+  P.fruit = (x, y, r = 16, col = '#e76f51') => circle(x, y, r, r * 1.1, col, { w: 2.4 });
+  P.arrowhead = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${shape([[0, -60], [14, -10], [8, 40], [-8, 40], [-14, -10]], '#efe2c6', { w: 2.6 })}</g>`;
+  P.rain = (W, H, k = 120) => { let r = ''; for (let i = 0; i < k; i++) { const x = R() * W, y = R() * H; r += `<path d="M${x} ${y}l-10 34" stroke="#6f93a8" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>`; } return r; };
+  P.stars = (W, H, k = 60) => Array.from({ length: k }, () => `<circle cx="${R() * W}" cy="${R() * H}" r="${1.2 + R() * 2.2}" fill="#fff6dc" opacity="${.5 + R() * .5}"/>`).join('');
+  P.shelter = (x, y, w = 420, h = 260) => {             // lean-to of big leaves
+    let s = line([[x - w / 2, y], [x - w / 2 + 20, y - h]], { w: S.lw * 1.2, col: S.ink }) + line([[x + w / 2, y], [x + w / 2 - 20, y - h * .7]], { w: S.lw * 1.2 });
+    for (let i = 0; i < 6; i++) s += shape([[x - w / 2 - 40 + i * (w + 60) / 6, y - h - 10 + i * h * .06], [x - w / 2 + 40 + i * (w + 60) / 6, y - h - 40 + i * h * .06], [x - w / 2 + 110 + i * (w + 60) / 6, y - h + 30 + i * h * .06], [x - w / 2 + i * (w + 60) / 6, y - h + 40 + i * h * .06]], S.leaf, { w: S.lw * .8 });
+    return s;
+  };
+  P.bed = (x, y) => shape([[x - 220, y], [x + 220, y], [x + 220, y - 70], [x - 220, y - 70]], '#c8a060') + shape([[x - 200, y - 70], [x + 200, y - 70], [x + 210, y - 120], [x - 120, y - 130]], '#7fa9b8') + shape([[x - 210, y - 110], [x - 130, y - 110], [x - 130, y - 150], [x - 210, y - 150]], '#ffffff');
+  P.desk = (x, y) => shape([[x - 260, y - 120], [x + 260, y - 120], [x + 260, y - 100], [x - 260, y - 100]], S.wood) + line([[x - 240, y - 100], [x - 240, y]], { w: S.lw * 1.2 }) + line([[x + 240, y - 100], [x + 240, y]], { w: S.lw * 1.2 })
+    + Array.from({ length: 6 }, (_, i) => shape([[x + 80 + n2() * 4, y - 120 - i * 22], [x + 200 + n2() * 4, y - 120 - i * 22], [x + 200, y - 140 - i * 22], [x + 80, y - 140 - i * 22]], '#ffffff', { w: 2.2 })).join('');
+  // study card: taped paper with title / authors / journal. lines auto-wrap.
+  P.paper = (x, y, w, h, o) => {
+    const wrap = (t, n) => { const out = []; let cur = ''; for (const wd of t.split(' ')) { if ((cur + ' ' + wd).trim().length > n) { out.push(cur.trim()); cur = wd; } else cur += ' ' + wd; } if (cur.trim()) out.push(cur.trim()); return out; };
+    let s = shape([[x, y], [x + w, y + 8], [x + w - 6, y + h], [x + 4, y + h - 6]], '#fffaf0');
+    s += shape([[x + w / 2 - 60, y - 22], [x + w / 2 + 60, y - 18], [x + w / 2 + 56, y + 22], [x + w / 2 - 64, y + 18]], '#e8d9a8', { w: 2, fo: .85 });
+    s += text(x + 60, y + 86, o.tag || 'STUDY', { size: 40, anchor: 'start', fill: S.accent, ls: 4 });
+    const tl = wrap(o.title, Math.floor(w / 35)); tl.forEach((t, i) => { s += text(x + 60, y + 170 + i * 78, t, { size: 68, anchor: 'start' }); });
+    const yy = y + 190 + tl.length * 78;
+    s += text(x + 60, yy + 30, o.who, { size: 46, anchor: 'start', fill: '#6b5440' });
+    for (let i = 0; i < 3; i++) s += line([[x + 50, yy + 70 + i * 34], [x + w - 80 - R() * 120, yy + 70 + i * 34]], { w: 2.2, col: '#c9b79a', single: 1 });
+    return s;
+  };
+  P.bars = (x, y, items, o = {}) => {                  // items [{label,val,col}] ; y = baseline
+    const max = o.max || Math.max(...items.map(i => i.val)), bh = o.h || 420, bw = o.bw || 200, gap = o.gap || 160; let s = line([[x - 40, y], [x + items.length * (bw + gap), y]], { w: S.lw * 1.2 });
+    items.forEach((it, i) => { const bx = x + i * (bw + gap), hh = bh * it.val / max; s += shape([[bx, y], [bx, y - hh], [bx + bw, y - hh], [bx + bw, y]], it.col || S.cloth); s += text(bx + bw / 2, y - hh - 24, it.top || String(it.val), { size: 60 }); s += text(bx + bw / 2, y + 64, it.label, { size: 46 }); });
+    return s;
+  };
+  P.panel = (x, y, w, h, inner, o = {}) => { const id = 'c' + (++CLIP); return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">${inner}</g>` + shape([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], null, { w: S.lw * 1.3 }) + (o.label ? text(x + w / 2, y + h + 66, o.label, { size: o.ls || 48 }) : ''); };
+  P.redCircle = (cx, cy, rx, ry) => line(Array.from({ length: 30 }, (_, i) => { const t = -1 + i / 29 * 6.9; return [cx + Math.cos(t) * rx * (1 + i * .004), cy + Math.sin(t) * ry * (1 + i * .004)]; }), { w: 7, col: S.accent, single: 1 });
+  P.arrow = (x1, y1, x2, y2, col) => { const a = Math.atan2(y2 - y1, x2 - x1), L = 26; return line([[x1, y1], [(x1 + x2) / 2, (y1 + y2) / 2 - 20], [x2, y2]], { w: 5, col: col || S.accent, single: 1 }) + line([[x2 - Math.cos(a - .5) * L, y2 - Math.sin(a - .5) * L], [x2, y2], [x2 - Math.cos(a + .5) * L, y2 - Math.sin(a + .5) * L]], { w: 5, col: col || S.accent, single: 1 }); };
+  P.painting = (x, y, s = 1, col = '#b5482c') => g(     // our own ochre "pig + people" wall art
+    `<g opacity=".85">` + shape([[-120, -10], [-90, -60], [30, -70], [100, -50], [130, -30], [120, -6], [60, 4], [-80, 6]], col, { w: 0, noline: 1 })
+    + [-70, -30, 40, 80].map(lx => `<path d="M${lx} 0 l${n2() * 4} 40" stroke="${col}" stroke-width="10" stroke-linecap="round"/>`).join('')
+    + [[-260, 0], [-200, -20], [240, 10]].map(([fx, fy]) => `<g transform="translate(${fx} ${fy})"><circle cx="0" cy="-90" r="16" fill="${col}"/><path d="M0 -74 L0 -20 M0 -20 L-16 20 M0 -20 L16 20 M0 -60 L-26 -40 M0 -60 L30 -70" stroke="${col}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M30 -70 L120 -60" stroke="${col}" stroke-width="5"/></g>`).join('') + `</g>`, x, y, s);
+  P.hand = (x, y, s = 1, col = '#b5482c') => g(`<g opacity=".8"><ellipse cx="0" cy="0" rx="30" ry="36" fill="${col}"/>` + [-24, -10, 6, 20].map((fx, i) => `<rect x="${fx - 6}" y="${-90 + Math.abs(i - 1.5) * 8}" width="12" height="60" rx="6" fill="${col}"/>`).join('') + `<rect x="26" y="-30" width="12" height="44" rx="6" fill="${col}" transform="rotate(40 30 0)"/></g>`, x, y, s);
+  P.clock = (x, y, r, hh, mm) => { const a1 = (hh % 12 + mm / 60) / 12 * 6.283 - 1.571, a2 = mm / 60 * 6.283 - 1.571; return circle(x, y, r, r, '#fffaf0') + line([[x, y], [x + Math.cos(a1) * r * .5, y + Math.sin(a1) * r * .5]], { w: S.lw * 1.6, single: 1 }) + line([[x, y], [x + Math.cos(a2) * r * .78, y + Math.sin(a2) * r * .78]], { w: S.lw, single: 1 }) + Array.from({ length: 12 }, (_, i) => { const t = i / 12 * 6.283; return line([[x + Math.cos(t) * r * .84, y + Math.sin(t) * r * .84], [x + Math.cos(t) * r * .94, y + Math.sin(t) * r * .94]], { w: 2.4, single: 1 }); }).join(''); };
+  P.soil = (x, y, w, h, dark) => {                      // soil cross-section column
+    let s = shape([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], dark ? '#2f241d' : '#d9a35a');
+    s += shape([[x, y - 20], [x + w, y - 20], [x + w, y + 10], [x, y + 10]], S.grass, { w: S.lw * .8 });
+    for (let i = 0; i < (dark ? 16 : 6); i++) { const px = x + 30 + R() * (w - 60), py = y + 50 + R() * (h - 80); s += dark ? (i % 2 ? shape([[px, py], [px + 30, py + 6], [px + 18, py + 26]], '#c4602c', { w: 2 }) : `<circle cx="${px}" cy="${py}" r="${5 + R() * 6}" fill="#0e0a08"/>`) : `<circle cx="${px}" cy="${py}" r="${4 + R() * 5}" fill="#b07a3a"/>`; }
+    return s;
+  };
+  P.globeStrip = (W, H) => {                            // "opposite sides of the planet" map strip (not to scale)
+    let s = P.sky(W, H, '#a9c9d3');
+    for (let i = 0; i < 14; i++) s += line([[60 + i * 140 + n2() * 20, 620 + n2() * 200], [110 + i * 140, 610 + n2() * 200]], { w: 2.4, col: '#ffffff', single: 1 });
+    s += shape([[140, 260], [300, 220], [420, 300], [470, 420], [420, 560], [360, 700], [300, 860], [250, 840], [230, 640], [160, 480], [110, 360]], S.ground);
+    s += shape([[170, 320], [320, 290], [420, 360], [380, 470], [230, 480], [180, 400]], S.leaf, { w: S.lw * .8 });
+    s += text(300, 960, 'SOUTH AMERICA', { size: 44 });
+    s += shape([[1340, 300], [1420, 290], [1440, 360], [1500, 420], [1470, 470], [1400, 440], [1360, 380]], S.ground);
+    s += shape([[1500, 500], [1600, 470], [1680, 520], [1660, 640], [1560, 670], [1500, 600]], S.leaf);
+    s += shape([[1700, 520], [1740, 500], [1730, 600], [1770, 650], [1720, 640], [1700, 580]], S.ground, { w: S.lw * .8 });
+    s += shape([[1440, 720], [1600, 740], [1700, 760], [1600, 780], [1440, 760]], S.ground, { w: S.lw * .8 });
+    s += text(1590, 840, 'SOUTHEAST ASIA', { size: 44 });
+    return s;
+  };
+
   // ---------- frame ----------
   function frame(style, seed, W, H, body) {
     S = STYLES[style]; R = rng(seed);
@@ -192,5 +322,5 @@
     const inner = body(W, H);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${defs}<rect width="${W}" height="${H}" fill="${S.paper}"/>${inner}${S.grain ? `<rect width="${W}" height="${H}" filter="url(#grain)"/>` : ''}</svg>`;
   }
-  G.Ink = { STYLES, POSES, frame, person, line, shape, circle, text, g, P, get S() { return S; } };
+  G.Ink = { rand: () => R(), STYLES, POSES, frame, person, line, shape, circle, text, g, P, get S() { return S; } };
 })(typeof window !== 'undefined' ? window : globalThis);
