@@ -7,7 +7,7 @@ Style B Kopi Paper · 16:9 · 9:25 · VO en-US-BrianNeural (edge-tts, free) · 6
 
 ## Files
 `episode.js` script + scenes (one row = VO line + still) · `frames.html` → `frames/` (via `../shoot.js`, 1.5x) · `tts_all.py` → `vo/` · `build.js` → `timeline.json` + `ep001-video.mp4` · `mix.py` → `soundtrack.m4a` · final `ep001-rainforest.mp4` · thumbnail `frames/thumb.png`
-Rebuild: `node ../shoot.js frames.html frames 1.5 && python3 tts_all.py && node build.js && python3 mix.py && ffmpeg -i ep001-video.mp4 -i soundtrack.m4a -c:v copy -c:a copy -shortest ep001-rainforest.mp4`
+Rebuild: `node ../shoot.js frames.html frames 1.5 && python3 tts_all.py && node build.js && python3 mix.py && ffmpeg -i ep001-video.mp4 -i soundtrack.m4a -c:v libx264 -tune stillimage -crf 28 -c:a copy -shortest ep001-rainforest.mp4` (crf 28 keeps it ~70 MB, under the GitHub limit)
 (To change one line: edit the row, delete `vo/NNN.mp3`, rerun.)
 
 ## YouTube
