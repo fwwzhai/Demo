@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ink Style Test</title>
+<style>
+@font-face{font-family:'Patrick Hand';src:url(../assets/fonts/PatrickHand.woff2)}
+@font-face{font-family:'Gochi Hand';src:url(../assets/fonts/GochiHand.woff2)}
+@font-face{font-family:'Permanent Marker';src:url(../assets/fonts/PermanentMarker.woff2)}
+body{margin:0;background:#222;color:#eee;font:16px sans-serif}.f{display:block;margin:0 0 8px}
+</style></head><body><div id="out"></div>
+<script src="ink.js"></script>
+<script>
+const {frame, person, P, line, shape, circle, text, g} = Ink;
+
+// Scene 1: "What did ancient people in Malaya do all morning?" (no date claimed; style test only)
+const scene = W => frame(W.style, 11, 1920, 1080, (W_, H) => {
+  const S = Ink.S; let s = '';
+  s += P.sky(W_, H) + P.sun(1640, 170, 62) + P.cloud(420, 150, 1.1) + P.cloud(1150, 110, .8);
+  s += P.jungle(W_, 560);
+  s += P.ground(W_, H, 540);
+  s += P.river(W_, 800, 1000);
+  s += P.palm(250, 690, 420, 40) + P.hut(640, 660, 1.05);
+  s += person({ x: 400, y: 720, s: .85, pose: 'stretch', face: { eyes: 'closed', mouth: 'yawn', brows: 'flat' } });
+  s += person({ x: 1150, y: 930, s: 1.05, pose: 'spear', prop: 'spear', face: { eyes: 'oval', mouth: 'smirk', brows: 'up', look: 6 } });
+  s += P.fish(1430, 910, 1.1, true);
+  s += P.fish(980, 770, 1) + P.biawak(820, 770, .95);
+  s += person({ x: 1560, y: 760, s: .85, pose: 'point', flip: true, face: { eyes: 'wide', mouth: 'open', brows: 'worried', look: -6 }, cloth: S.cloth2 });
+  s += P.bubble(1380, 330, 330, 96, 'EH, MY FISH!', 1530, 470);
+  s += P.grass(80, 640, 6) + P.grass(1720, 600, 5) + P.grass(1000, 590, 4);
+  s += `<rect x="0" y="0" width="${W_}" height="${H}" fill="none"/>` + P.caption(W_, 1050, 'MEANWHILE, BY THE RIVER...', { size: 56, fill: '#fff', stroke: S.ink, sw: 9 });
+  return s + P.mascot(W_, H);
+});
+
+// Thumbnail: danger + question (the format that wins on their channel), our twist: tiger eyes in the jungle at night
+const thumb = W => frame(W.style, 23, 1280, 720, (W_, H) => {
+  const S = Ink.S; let s = '';
+  s += P.sky(W_, H, '#1f3350');
+  s += Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 197) % W_}" cy="${(i * 83) % 300}" r="${1.5 + (i % 3)}" fill="#fff" opacity=".8"/>`).join('');
+  s += P.bush(980, 520, 640, 420, '#244c3c') + P.bush(1200, 560, 420, 300, '#2c5d47');
+  s += P.eyesInDark(930, 380, 1.3);
+  s += P.ground(W_, H, 600, '#6b5636');
+  s += P.fire(560, 660, .9);
+  s += person({ x: 330, y: 690, s: 1.55, pose: 'panic', face: { eyes: 'wide', mouth: 'open', brows: 'worried', look: 8 }, sweat: true });
+  s += text(W_ - 40, 140, 'NO WALLS?', { size: 128, fill: '#ffd23a', stroke: '#111', sw: 14, anchor: 'end', rot: -3, font: 'Permanent Marker' });
+  return s;
+});
+
+const out = document.getElementById('out');
+for (const style of ['clean', 'kopi', 'marker']) {
+  out.insertAdjacentHTML('beforeend', `<div class="f" id="scene-${style}">${scene({ style })}</div><div class="f" id="thumb-${style}">${thumb({ style })}</div>`);
+}
+window.READY = true;
+</script></body></html>
