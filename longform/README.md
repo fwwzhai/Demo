@@ -23,7 +23,7 @@ Separate from the SOLUSI TAK PERLU shorts. Reference: Ink Explainer (analysed be
 ## 3. Style test (`style-test.html`, renders in `style/`)
 Same scene + thumbnail in 3 treatments. All code-drawn (no image AI, RM0):
 - **A Clean Ink:** white/light, black pen, muted fills. Closest to the reference.
-- **B Kopi Paper:** cream paper, sepia ink, watercolour-edged fills, grain. Warmest and most "ours".
+- **B Kopi Paper (CHOSEN):** cream paper, sepia ink, watercolour-edged fills, grain. Warmest and most "ours".
 - **C Bold Marker:** thick double line, SOLUSI tropical palette. Ties both channels together.
 
 ## 4. Token-efficient pipeline (next step after picking a style)
