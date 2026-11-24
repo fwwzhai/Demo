@@ -43,5 +43,16 @@ Every claim needs a source in the description; folklore episodes are labelled as
 28. Why Every Kampung Had Ghost Stories (and What They Were Really Warning You About) | WHY | "DON'T GO OUT?" | stories as safety rules
 29. The Real Animals Behind Southeast Asian Monster Legends | WHY/DANGER | "REAL?" | weretiger, river serpent vs real tigers, pythons
 
+## Indonesia-pride angle (a flavour inside the patterns above, NOT a separate track)
+Proud Indonesian viewers share and tag. Celebrate real records; never get into MY vs ID heritage "klaim" fights (batik, rendang, angklung).
+30. The Spice Island That Was Traded for Manhattan (Run, Banda; Treaty of Breda 1667) | WHY | "FOR NEW YORK?"
+31. The Tiny "Hobbit" Humans of Flores (Homo floresiensis) | WHY/DANGER | "REAL HOBBITS?"
+32. The Loudest Sound in Recorded History (Krakatoa 1883) | DANGER | "HEARD 3,000 KM?" (check exact figure)
+33. Why Komodo Dragons Still Exist | DANGER/WHY | "STILL HERE?"
+34. How Was Borobudur Built Without Machines? | WHY | "NO MACHINES?"
+(Already in the bank with an Indonesian hook: 15 Toba, EP1's Sulawesi cave art.)
+Use it inside the core plan: EP4 "every era" includes Toba + Flores; EP5 Melaka includes the Banda spice trade.
+Extras per video: one Indonesian line in the description, Indonesian subtitles (.srt) once a video gets traction there.
+
 ## Suggested first 5 (rotate patterns)
-1 (DAY) · 12 (DANGER) · 24 (FOOD) · 7 (YOU) · 17 (WHY). Judge after 5: double down on whatever pattern wins.
+EP1 DAY rainforest (done) · EP2 DANGER tigers (12) · EP3 FOOD before chilli (24) · EP4 YOU survive every era of SEA (7, with Toba + Flores) · EP5 WHY Melaka richest port (17, with Banda spices). Judge after 5: double down on whatever pattern wins.
