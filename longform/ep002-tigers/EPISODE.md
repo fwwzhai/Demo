@@ -12,12 +12,12 @@ For thousands of years, the most feared animal across Asia wasn't a lion or a be
 
 0:00 Would you see it coming?
 0:29 Part 1. Tigers were everywhere
-1:20 Part 2. Why tigers were worse than lions
-2:18 Part 3. The man-eaters
-4:05 Part 4. Don't say its name
-5:14 Part 5. From monster, to god
-6:02 Part 6. Who's afraid now?
-7:13 So why did they fear tigers?
+1:22 Part 2. Why tigers were worse than lions
+2:27 Part 3. The man-eaters
+4:16 Part 4. Don't say its name
+5:26 Part 5. From monster, to god
+6:24 Part 6. Who's afraid now?
+7:49 So why did they fear tigers?
 
 Stay curious. Ask anyway.
 
