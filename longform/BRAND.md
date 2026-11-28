@@ -6,7 +6,7 @@ Sheet: `brand/brand-sheet.png` · Logo: `brand/logo.png` (round watermark: `bran
 - **Audience:** 16–40 · **Format:** animated explainers, 6–12 min, 1–2 a week + Shorts · **Tone:** informative, engaging, fun.
 - **Palette:** Cream #F8F3E6 (paper) · Ochre #F4C35E (highlight text) · Brown #7A4E34 (hair, wood, wordmark) · Forest #6B8F5B (leaves). Ink outline #2B1D14. Host tunic #C8642A.
 - **Host:** round white head, dot eyes, messy brown hair, orange tunic with a white strap, brown bedroll backpack, thinking pose (hand to chin). Rig: `person({...BOR})` with `pack: true` in style `kopi` (round head + dot eyes are switched on by the style).
-- **Thumbnails:** 3–4 stacked caps lines, slight tilt, alternating cream-white and ochre, thick dark-brown outline (font Luckiest Guy). Host on the right reacting, one sight gag, warm sky.
+- **Thumbnails (v2, after EP1 CTR 2.9%):** max 2–3 words, one huge expressive face, one strange object; use YouTube "Test & compare" with 2–3 options. (v1 was 3–4 stacked caps lines, slight tilt, alternating cream-white and ochre, thick dark-brown outline (font Luckiest Guy). Host on the right reacting, one sight gag, warm sky.
 - **Voice:** en-US-EricNeural, rate -5%, pitch default (edge-tts, free). EP1 was Brian; from EP2 on, Eric. Long-form must run ≥ 8:00 (mid-roll ads).
 - **Outro rule:** never tease the next episode ("next time…"). End on the recap + "Stay curious… and ask anyway."
 - **Fonts:** Gochi Hand (in-video text) · Luckiest Guy (thumbnails) · Fredoka 600 (wordmark-style labels).

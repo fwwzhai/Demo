@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Thumbnails</title>
+<style>@font-face{font-family:'Gochi Hand';src:url(../../assets/fonts/GochiHand.woff2)}@font-face{font-family:'Luckiest Guy';src:url(../../assets/fonts/LuckiestGuy.woff2)}body{margin:0}.f{display:block}</style></head>
+<body><div id="out"></div><script src="../ink.js"></script><script>
+// v2 thumbnails: 2-3 words, one huge face, one strange object (CTR fix after EP1 = 2.9%)
+const { P, person, text, frame } = Ink, W = 1280, H = 720, HOST = { cloth: '#c8642a', pack: true };
+const T = (t, x, y, sz, fill, anchor = 'start') => text(x, y, t, { size: sz, fill, stroke: '#2b1d14', sw: 16, anchor, font: 'Luckiest Guy', ls: 2, rot: -3 });
+const forestBg = sky => `<g transform="scale(.6667)">${P.forest(1920, 1080, 900, { sky })}</g>`;
+const T1 = { 'ep1-a-poison': () => forestBg('#f3d9a4')                      // poison breakfast: big sick green face
+    + person({ x: 930, y: 1060, s: 2.6, pose: 'hold', face: { eyes: 'wide', mouth: 'wobble', brows: 'worried', look: -10 }, skin: '#cfe3b0', sweat: true, prop: { svg: P.nut(0, 0, 1) + P.skull(0, -70, .9) }, ...HOST })
+    + P.nut(560, 560, 2.4) + P.skull(560, 420, 2.2) + T('POISON', 50, 210, 150, '#f4c35e') + T('BREAKFAST?', 50, 360, 120, '#fffdf8'),
+  'ep1-b-worked-less': () => forestBg('#f3d9a4')                           // they worked less? lounging host
+    + P.shelter(920, 620, 760, 330) + person({ x: 1200, y: 600, s: 1.7, lie: true, face: { eyes: 'closed', mouth: 'smile', brows: 'up' }, ...HOST })
+    + T('THEY WORKED', 50, 190, 104, '#fffdf8') + T('LESS?!', 50, 350, 170, '#f4c35e'),
+  'ep2-a-silent-killer': () => `<rect width="${W}" height="${H}" fill="#1f2a3a"/>` + P.stars(W, 300, 30)   // EP2: huge tiger face + tiny host
+    + P.bush(900, 760, 1000, 700, '#22382e') + P.tigerFace(900, 400, 2.1, { glow: true })
+    + person({ x: 260, y: 760, s: 1.2, pose: 'panic', face: { eyes: 'wide', mouth: 'open', brows: 'worried', look: 10 }, sweat: true, ...HOST })
+    + T('SILENT', 40, 170, 130, '#fffdf8') + T('KILLER', 40, 300, 130, '#f4c35e') };
+const out = document.getElementById('out');
+for (const [k, f] of Object.entries(T1)) out.insertAdjacentHTML('beforeend', `<div class="f" id="${k}">${frame('kopi', 9, W, H, f)}</div>`);
+window.READY = true;
+</script></body></html>
