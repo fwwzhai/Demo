@@ -314,6 +314,60 @@
     s += text(1590, 840, 'SOUTHEAST ASIA', { size: 44 });
     return s;
   };
+  // ---------- EP002 tiger kit ----------
+  const ORG = '#e98a2c';
+  P.tiger = (x, y, s = 1, flip, o = {}) => {          // side view, y = ground. o.crouch 0..1, o.eyes 'open'|'closed'|'glow', o.color
+    const c = o.crouch || 0, by = -70 + c * 30, col = o.color || ORG, st = o.stripes !== false;
+    let t = '';
+    t += line([[-130, by - 10], [-180, by - 40 + c * 20], [-205, by - 90 + c * 40], [-190, by - 120 + c * 40]], { w: S.lw * 2.6, col: S.ink }) + line([[-130, by - 10], [-180, by - 40 + c * 20], [-205, by - 90 + c * 40], [-190, by - 120 + c * 40]], { w: S.lw * 1.6, col, single: 1 });
+    for (const [lx, d] of [[-100, -1], [-70, 1], [70, -1], [100, 1]]) t += shape([[lx - 12, by + 20], [lx + 12, by + 20], [lx + 10 + d * 4, -4], [lx + 22 + d * 4, 0], [lx - 12 + d * 4, 0]], col, { w: S.lw * .9 });
+    t += shape([[-140, by - 10], [-120, by - 50], [-40, by - 60 + c * 4], [60, by - 58 + c * 4], [120, by - 48], [140, by - 10], [120, by + 26], [-120, by + 26]], col);
+    t += shape([[-90, by + 22], [90, by + 22], [70, by + 34], [-70, by + 34]], '#fffaf0', { w: S.lw * .7, single: 1 });
+    if (st) for (let i = 0; i < 7; i++) { const sx = -110 + i * 34; t += line([[sx, by - 50], [sx + 8, by - 26], [sx - 2, by - 4]], { w: S.lw * 1.4, single: 1 }); }
+    const hx = 160, hy = by - 50 - c * 10;                                                                       // head
+    t += circle(hx - 22, hy - 40, 14, 14, col, { w: S.lw * .9 }) + circle(hx + 22, hy - 42, 14, 14, col, { w: S.lw * .9 });
+    t += circle(hx, hy, 52, 46, col);
+    t += shape([[hx + 6, hy + 4], [hx + 58, hy + 2], [hx + 60, hy + 36], [hx + 14, hy + 40]], '#fffaf0', { w: S.lw * .8 });
+    t += shape([[hx + 44, hy + 4], [hx + 60, hy + 4], [hx + 54, hy + 16]], '#2b1d14', { w: 2 });
+    if (st) for (const [a, b2] of [[-40, -20], [-20, -36], [0, -44]]) t += line([[hx + a, hy + b2], [hx + a + 10, hy + b2 + 18]], { w: S.lw * 1.2, single: 1 });
+    const ey = hy - 10, ex = hx + 22;
+    if (o.eyes === 'closed') t += line([[ex - 9, ey], [ex, ey + 4], [ex + 9, ey]], { w: 3, single: 1 });
+    else t += shape([[ex - 12, ey], [ex, ey - 7], [ex + 12, ey], [ex, ey + 6]], o.eyes === 'glow' ? '#ffd23a' : '#f4e3a0', { w: 2.2, single: 1 }) + `<ellipse cx="${ex}" cy="${ey}" rx="2.6" ry="6" fill="${S.ink}"/>`;
+    if (o.q) t += text(hx + 10, hy - 90, '?', { size: 90, fill: S.accent });
+    return g(t, x, y, s, flip);
+  };
+  P.tigerFace = (x, y, s = 1, o = {}) => {            // front face (thumbnails, close-ups)
+    let t = circle(-70, -70, 30, 30, ORG) + circle(70, -70, 30, 30, ORG) + circle(-70, -70, 14, 14, '#fffaf0', { w: 2 }) + circle(70, -70, 14, 14, '#fffaf0', { w: 2 });
+    t += circle(0, 0, 110, 96, ORG);
+    t += circle(-36, 44, 44, 32, '#fffaf0', { w: S.lw * .8 }) + circle(36, 44, 44, 32, '#fffaf0', { w: S.lw * .8 }) + circle(0, 72, 22, 14, '#fffaf0', { w: S.lw * .6 });
+    t += shape([[-16, 24], [16, 24], [0, 42]], '#2b1d14', { w: 2 }) + line([[0, 42], [0, 56], [-16, 64]], { w: 2.6, single: 1 }) + line([[0, 56], [16, 64]], { w: 2.6, single: 1 });
+    for (const [a, b2, d] of [[-20, -96, 1], [0, -98, 0], [20, -96, -1], [-100, -20, 1], [100, -20, -1], [-96, 20, 1], [96, 20, -1]]) t += line([[a, b2], [a + d * 18 + (d ? 0 : 0), b2 + 30]], { w: S.lw * 1.6, single: 1 });
+    for (const sx of [-40, 40]) t += shape([[sx - 20, -24], [sx, -36], [sx + 20, -24], [sx, -14]], o.glow ? '#ffd23a' : '#f4e3a0', { w: 2.4 }) + `<ellipse cx="${sx}" cy="-25" rx="3.4" ry="9" fill="${S.ink}"/>`;
+    return g(t, x, y, s);
+  };
+  P.lion = (x, y, s = 1, flip) => g(circle(160, -150, 74, 70, '#9a6b44') + P.tiger(0, 0, 1, false, { color: '#d9a85e', stripes: false }), x, y, s, flip);
+  P.deer = (x, y, s = 1, flip) => g(shape([[-80, -110], [60, -116], [90, -100], [70, -70], [-70, -70], [-90, -90]], '#b07a3a') + [-60, -40, 40, 60].map(lx => line([[lx, -72], [lx, 0]], { w: S.lw * 1.1 })).join('') + line([[70, -110], [110, -170]], { w: S.lw * 2.4, col: '#b07a3a' }) + circle(120, -180, 24, 18, '#b07a3a') + `<circle cx="128" cy="-184" r="3.2" fill="${S.ink}"/>` + line([[110, -196], [96, -240], [80, -250]], { w: 2.6, single: 1 }) + line([[96, -240], [110, -256]], { w: 2.6, single: 1 }), x, y, s, flip);
+  P.bear = (x, y, s = 1, flip) => g(circle(0, -80, 90, 80, '#5a3a22') + circle(80, -150, 46, 42, '#5a3a22') + circle(60, -190, 14, 14, '#5a3a22', { w: 2 }) + circle(104, -188, 14, 14, '#5a3a22', { w: 2 }) + circle(110, -140, 18, 14, '#b08a5e', { w: 2 }) + `<circle cx="92" cy="-160" r="3.4" fill="${S.ink}"/>` + [-50, 50].map(lx => line([[lx, -10], [lx, 6]], { w: S.lw * 3 })).join(''), x, y, s, flip);
+  P.mangrove = (x, y, s = 1) => { let m = ''; for (let i = 0; i < 5; i++) { const rx = -60 + i * 30; m += line([[0, -60], [rx, -20], [rx * 1.4, 10]], { w: S.lw * .9, col: '#5a3a22' }); } return g(m + line([[0, -60], [0, -200]], { w: S.lw * 2.2, col: '#5a3a22' }) + P.bush(0, -190, 220, 110, '#4f7a4a'), x, y, s); };
+  P.boat = (x, y, s = 1) => g(shape([[-160, 0], [160, 0], [130, 40], [-130, 40]], '#7a4e34') + line([[-120, 0], [-150, -16]], { w: S.lw }) + line([[120, 0], [150, -16]], { w: S.lw }), x, y, s);
+  P.mask = (x, y, s = 1) => g(circle(0, 0, 34, 40, '#f4e3c4', { w: 2.6 }) + `<ellipse cx="-12" cy="-8" rx="4" ry="5" fill="${S.ink}"/><ellipse cx="12" cy="-8" rx="4" ry="5" fill="${S.ink}"/>` + line([[-10, 16], [0, 20], [10, 16]], { w: 2.4, single: 1 }) + line([[-34, -4], [-56, -10]], { w: 1.8, single: 1 }) + line([[34, -4], [56, -10]], { w: 1.8, single: 1 }), x, y, s);
+  P.helmet = (x, y, s = 1) => g(shape([[-60, 0], [-50, -40], [0, -62], [50, -40], [60, 0], [76, 6], [-76, 6]], '#e0c9a0'), x, y, s);   // pith helmet
+  P.rifle = (x, y, s = 1, rot = -20) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${shape([[-120, -6], [60, -6], [60, 4], [-120, 4]], '#3a2a20', { w: 2.4 })}${shape([[60, -8], [130, -4], [140, 20], [70, 12]], '#7a4e34', { w: 2.4 })}</g>`;
+  P.shrine = (x, y, s = 1) => g(shape([[-90, 0], [90, 0], [90, -20], [-90, -20]], '#c8a060') + shape([[-60, -20], [60, -20], [60, -130], [-60, -130]], '#efe2c6') + shape([[-90, -130], [0, -200], [90, -130]], '#c4402c') + [-50, -20, 10, 40].map(fx => P.fruit(fx, -10, 9, ['#f4c35e', '#e76f51', '#fffaf0', '#f4c35e'][(fx + 50) / 30])).join(''), x, y, s);
+  P.statue = (x, y, s = 1) => g(shape([[-150, 0], [150, 0], [130, -60], [-130, -60]], '#a69580') + P.tiger(0, -60, .8, false, { color: '#c9b79a', stripes: false, eyes: 'closed' }), x, y, s);
+  P.zodiac = (x, y, r, hi = 2) => { const names = ['RAT', 'OX', 'TIGER', 'RABBIT', 'DRAGON', 'SNAKE', 'HORSE', 'GOAT', 'MONKEY', 'ROOSTER', 'DOG', 'PIG']; let z = circle(x, y, r, r, '#fffaf0'); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283 - 1.571, a2 = a + .2618; z += line([[x + Math.cos(a - .2618) * r * .35, y + Math.sin(a - .2618) * r * .35], [x + Math.cos(a - .2618) * r, y + Math.sin(a - .2618) * r]], { w: 2.2, single: 1 }); z += text(x + Math.cos(a) * r * .7, y + Math.sin(a) * r * .7 + 12, names[i], { size: i === hi ? 40 : 28, fill: i === hi ? S.accent : S.ink }); } return z + circle(x, y, r * .35, r * .35, '#f4c35e'); };
+  P.dots = (x, y, n, cols, gap, col, r) => { let d = ''; for (let i = 0; i < n; i++) d += `<circle cx="${x + (i % cols) * gap}" cy="${y + Math.floor(i / cols) * gap}" r="${r}" fill="${col}"/>`; return d; };
+  P.snare = (x, y, s = 1) => g(line([[0, 0], [0, -120]], { w: S.lw * 1.4, col: '#7a4e34' }) + line(Array.from({ length: 22 }, (_, i) => { const t = i / 21 * 6.6; return [40 + Math.cos(t) * 50, -10 + Math.sin(t) * 20]; }), { w: 2.4, col: '#7a7a7a', single: 1 }) + line([[0, -110], [40, -20]], { w: 2.4, col: '#7a7a7a', single: 1 }), x, y, s);
+  P.asiaStrip = (W, H, o = {}) => {                  // Asia sketch (not to scale) + optional tiger-range band
+    let a = P.sky(W, H, '#a9c9d3');
+    a += shape([[120, 330], [420, 250], [800, 180], [1300, 150], [1760, 210], [1820, 360], [1700, 470], [1560, 520], [1470, 640], [1330, 600], [1250, 700], [1150, 640], [1060, 760], [960, 700], [880, 560], [700, 520], [560, 600], [420, 520], [260, 470], [140, 430]], S.ground);
+    a += shape([[1180, 760], [1260, 780], [1300, 860], [1230, 880], [1170, 820]], S.ground, { w: S.lw * .8 });           // peninsula tip
+    a += shape([[1260, 900], [1500, 920], [1600, 940], [1500, 960], [1250, 940]], S.ground, { w: S.lw * .8 });           // Java-ish
+    a += shape([[1340, 760], [1460, 740], [1520, 800], [1460, 860], [1360, 840]], S.ground, { w: S.lw * .8 });           // Borneo-ish
+    if (o.range) a += `<path d="M180 360 C 500 300, 900 280, 1250 300 S 1700 260, 1740 330 L 1560 470 C 1400 560, 1300 640, 1240 760 L 1290 870 L 1560 930 L 1480 950 L 1220 900 C 1100 760, 1000 640, 860 560 C 600 470, 400 470, 200 420 Z" fill="${S.accent}" opacity=".28"/>`;
+    a += text(260, 300, 'TURKEY', { size: 38 }) + text(1600, 200, 'RUSSIAN FAR EAST', { size: 38 }) + text(1080, 840, 'MALAYA', { size: 34 }) + text(1640, 990, 'JAVA · BALI', { size: 34 }) + text(1440, 720, 'BORNEO', { size: 34 }) + text(W - 40, H - 30, '(NOT TO SCALE)', { size: 28, anchor: 'end' });
+    return a;
+  };
 
   // ---------- frame ----------
   function frame(style, seed, W, H, body) {
