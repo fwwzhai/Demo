@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Short Render</title><style>body{margin:0;background:#000}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script>
+// ?id=<short id> : frames/<id>_NN.png + <id>.timeline.json. Gentle push-in per still, 0.12 s crossfade.
+const id = new URLSearchParams(location.search).get('id'), c = document.getElementById('c'), x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+let TL, IMG = [];
+const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+function draw(i, p, a = 1) { const im = IMG[i], z = 1 + .035 * ease(p), sw = im.width / z, sh = im.height / z;
+  x.globalAlpha = a; x.drawImage(im, (im.width - sw) / 2, (im.height - sh) * .45, sw, sh, 0, 0, 1080, 1920); x.globalAlpha = 1; }
+window.frameJpeg = t => { let i = TL.findIndex(r => t < r.start + r.dur); if (i < 0) i = TL.length - 1; const r = TL[i], p = Math.min(1, (t - r.start) / r.dur);
+  if (i > 0 && t - r.start < .12) { draw(i - 1, 1); draw(i, p, (t - r.start) / .12); } else draw(i, p); return c.toDataURL('image/jpeg', .9); };
+fetch(id + '.timeline.json').then(r => r.json()).then(async tl => { TL = tl;
+  IMG = await Promise.all(tl.map((_, i) => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames/${id}_${String(i).padStart(2, '0')}.png`; })));
+  window.READY = true; });
+</script></body></html>
