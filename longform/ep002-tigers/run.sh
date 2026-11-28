@@ -2,7 +2,7 @@
 # full EP2 build: VO (Eric) -> frames 1.5x -> timeline -> video -> mix -> final mp4 + srt + thumbnail
 set -e; cd "$(dirname "$0")"
 node -e "require('../ink.js');require('./episode.js');require('fs').writeFileSync('vo/lines.json',JSON.stringify(EP.ROWS.map(r=>r.vo)))"
-python3 tts_all.py
+RATE=-5% python3 tts_all.py
 node ../shoot.js frames.html frames 1.5 > /dev/null
 node build.js timeline && node build.js video
 python3 mix.py
