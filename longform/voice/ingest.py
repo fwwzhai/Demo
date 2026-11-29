@@ -3,13 +3,13 @@
 #  - ONE file with pauses (~2 s) between lines: split on the n-1 longest pauses.
 #  - OR one file per line (01.m4a, 02.m4a, ...): each is cleaned and renumbered in order.
 import sys, os, re, subprocess, argparse
-a = argparse.ArgumentParser(); a.add_argument('files', nargs='+'); a.add_argument('--out', required=True); a.add_argument('--prefix', default=''); a.add_argument('--n', type=int, required=True)
+a = argparse.ArgumentParser(); a.add_argument('files', nargs='+'); a.add_argument('--out', required=True); a.add_argument('--prefix', default=''); a.add_argument('--n', type=int, required=True); a.add_argument('--start', type=int, default=0)
 A = a.parse_args(); os.makedirs(A.out, exist_ok=True)
 CLEAN = 'highpass=f=80,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5:LRA=9'
 def run(*c): return subprocess.run(c, capture_output=True, text=True, check=True)
 def dur(p): return float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p).stdout)
 def export(src, ss, to, k):
-    out = f'{A.out}/{A.prefix}{k:02d}.mp3'
+    out = f'{A.out}/{A.prefix}{k + A.start:0{3 if A.prefix == "" else 2}d}.mp3'
     run('ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{ss:.3f}', '-to', f'{to:.3f}', '-i', src, '-af', CLEAN + ',afade=t=in:d=0.03', '-ar', '48000', '-ac', '1', '-b:a', '160k', out)
     return out
 if len(A.files) == A.n:                                      # one file per line
