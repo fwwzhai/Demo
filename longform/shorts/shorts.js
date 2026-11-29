@@ -50,7 +50,7 @@
       s += shape([[0, TOP], [W, TOP]], null, { w: 5 }) + shape([[0, TOP + SH], [W, TOP + SH]], null, { w: 5 });
       s += text(W / 2, 220, sh.hook[0], { size: 92, fill: '#fffdf8', stroke: '#2b1d14', sw: 14, font: 'Luckiest Guy', ls: 2 }) + text(W / 2, 350, sh.hook[1], { size: 104, fill: '#f4c35e', stroke: '#2b1d14', sw: 14, font: 'Luckiest Guy', ls: 2 });
       const L = wrap(vo, 24); s += `<rect x="40" y="${TOP + SH - 100 - (L.length - 1) * 74}" width="1000" height="${(L.length - 1) * 74 + 96}" rx="22" fill="#2b1d14" opacity=".82"/>`; L.forEach((t, i) => { s += text(W / 2, TOP + SH - 40 - (L.length - 1 - i) * 74, t, { size: 64, fill: '#fffaf0' }); });
-      s += text(W / 2, 1660, 'CURIOUS ANYWAY', { size: 52, font: 'Fredoka', fill: '#7a4e34', ls: 6 }) + text(W / 2, 1730, 'full video on our channel', { size: 40, fill: '#c8642a' });
+      const band = sh.band || ['CURIOUS ANYWAY', 'full video on our channel']; s += text(W / 2, 1660, band[0], { size: 52, font: 'Fredoka', fill: '#7a4e34', ls: 6 }) + text(W / 2, 1730, band[1], { size: 40, fill: '#c8642a' });
       return s;
     };
   }

@@ -5,7 +5,7 @@ Read first, briefly: `longform/BRAND.md` (look, host, palette, fonts, thumbnails
 format tags), and the reference episode `longform/ep001-rainforest/` (EPISODE.md, episode.js, build pipeline).
 
 ## Format
-- English VO (edge-tts `en-US-EricNeural`, rate -5%, via `tts_all.py`; EP1 was Brian), at least 8:00 (mid-roll threshold), 8–12 min, Style B Kopi Paper stills with Ken Burns
+- English VO: the owner's own voice (see `voice/RECORDING.md`); fallback edge-tts `en-US-EricNeural`, rate -5%, via `tts_all.py`; EP1 was Brian), at least 8:00 (mid-roll threshold), 8–12 min, Style B Kopi Paper stills with Ken Burns
   and crossfades, a gag every ~20 s, running gags (biawak, capybara, modern "YOU"), sign-off "Stay curious. Ask anyway."
 - Southeast Asia / Nusantara angle versus the rest of the world. Chapters = the description chapter list.
 - Logo mark watermark bottom-right on every render.

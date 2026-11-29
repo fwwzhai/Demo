@@ -9,14 +9,17 @@ Viral geography facts, every number measured from real map data (Natural Earth 1
 
 | # | When (MYT) | Type | File | Title | Related video |
 |---|---|---|---|---|---|
-| 1 | **Tue 1 Dec, 21:00** (new slot) | Short (55 s) | `longform/shorts/geo001-indonesia-wide.mp4` | Indonesia Is WIDER Than the USA?! 🗺️ #shorts | EP1 (Rainforest) |
+| 1 | **ON HOLD (do not post the current file)** → Tue 1 Dec 21:00 if the owner's voice is recorded by Mon 30 Nov, else Thu 3 Dec | Short (~45 s) | `longform/shorts/geo001-indonesia-wide.mp4` (will be replaced) | Indonesia Is WIDER Than the USA?! 🗺️ #shorts | none (no full video yet) |
 
 Description, tags and settings: `longform/shorts/POSTING.md` → row GEO001. Not made for kids · Education · English · altered content: No.
+
+## 1b. VOICE CHANGE (owner decision, 29 Nov)
+From now on **the owner narrates** (own voice; Eric TTS is only the fallback). Owner records from `longform/voice/RECORDING.md`; Claude cleans, cuts and syncs with `longform/voice/ingest.py`. GEO001 also gets a punchier script and its bottom text changes from "full video on our channel" to "CURIOUS MAPS #1 · follow for more map facts". Already-scheduled EP2 + SH001–SH003 keep the Eric voice (no change to the queue).
 
 ## 2. Manual checklist (still open from your report)
 - [ ] EP1 end screen → EP2 · EP2 end screen → Subscribe + EP1 (once EP2 is live tonight)
 - [ ] Pin EP2's comment
-- [ ] Related videos: SH001 → EP1, SH002 → EP1, SH003 → EP2, GEO001 → EP1
+- [ ] Related videos: SH001 → EP1, SH002 → EP1, SH003 → EP2 (GEO001: none)
 
 ## 3. Production
 - **EP3 decision is still the owner's (by Tue 1 Dec).** Default if no answer: "What Did Asian Food Taste Like Before Chilli?", Sun 6 Dec 21:00.

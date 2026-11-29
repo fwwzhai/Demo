@@ -29,14 +29,15 @@
       return s + I.person({ x: 600, y: 900, s: 1.4, pose: 'think', face: { eyes: 'wide', mouth: 'smile', brows: 'up', look: 10 }, cloth: '#c8642a', pack: true }); },
   };
   G.GEO_SHORTS = [
-    { id: 'geo001-indonesia-wide', hook: ['INDONESIA IS WIDER', 'THAN THE USA?!'], rows: [
-      ["On most world maps, Indonesia looks kind of small. Especially next to the United States.", sc.mercWorld, 960],
-      ["But measure it tip to tip, from Sumatra in the west to the Papua border in the east: about five thousand three hundred kilometres.", sc.idn, 960],
-      ["Now the mainland United States, coast to coast: about four thousand three hundred.", sc.usa, 960],
-      ["Put them on top of each other at the same scale, and Indonesia is roughly a thousand kilometres wider.", sc.overlay, 960],
-      ["So why does it look smaller? Most world maps use the Mercator projection.", sc.mercWorld, 960],
-      ["It stretches places far from the equator, like the US. Indonesia sits right on the equator, so it stays close to its true size.", sc.mercator, 960],
-      ["Indonesia: thousands of islands, and much bigger than your map makes it look.", sc.finale, 960],
+    { id: 'geo001-indonesia-wide', band: ['CURIOUS MAPS #1', 'follow for more map facts'], hook: ['INDONESIA IS WIDER', 'THAN THE USA?!'], rows: [
+      ["Look at Indonesia on this map. Kinda small, right?", sc.mercWorld, 960],
+      ["Now look at the USA. Huge. Except... your map is lying to you.", sc.mercWorld, 960],
+      ["Measure Indonesia tip to tip. Sumatra to Papua. About five thousand three hundred kilometres.", sc.idn, 960],
+      ["The mainland US, coast to coast? About four thousand three hundred.", sc.usa, 960],
+      ["Same scale. Stack them. Indonesia wins, by a thousand kilometres.", sc.overlay, 960],
+      ["Why? Most world maps use the Mercator projection. The further from the equator, the more it stretches.", sc.mercator, 960],
+      ["So the US gets puffed up, while Indonesia, right on the equator, stays true size.", sc.mercator, 960],
+      ["So next time someone says Indonesia is small... show them this.", sc.finale, 960],
     ] },
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
