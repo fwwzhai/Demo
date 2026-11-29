@@ -2,7 +2,7 @@
 import ssl, sys, json, os, asyncio, subprocess, edge_tts, edge_tts.communicate as c
 c._SSL_CTX = ssl.create_default_context(cafile='/root/.ccr/ca-bundle.crt')
 D = os.path.dirname(os.path.abspath(__file__)); os.makedirs(f'{D}/vo', exist_ok=True)
-lines = json.loads(subprocess.run(['node', '-e', "require('../ink.js');global.window=global;require('../ep001-rainforest/episode.js');global.EP1=EP;require('../ep002-tigers/episode.js');global.EP2=EP;require('./shorts.js');console.log(JSON.stringify(SHORTS.map(s=>[s.id,s.rows.map(r=>r.vo)])))"], cwd=D, capture_output=True, text=True, check=True).stdout)
+lines = json.loads(subprocess.run(['node', '-e', "require('../ink.js');global.window=global;require('../ep001-rainforest/episode.js');global.EP1=EP;require('../ep002-tigers/episode.js');global.EP2=EP;require('../geo/world.js');require('../geo/geo.js');require('../geo/geoshorts.js');require('./shorts.js');console.log(JSON.stringify(SHORTS.map(s=>[s.id,s.rows.map(r=>r.vo)])))"], cwd=D, capture_output=True, text=True, check=True).stdout)
 if sys.argv[1] == 'tts':
     async def one(f, t):
         if os.path.exists(f) and os.path.getsize(f) > 1000: return
@@ -15,6 +15,7 @@ else:
     sys.path.insert(0, os.path.join(D, '..', '..', 'tools')); import sfx as X, numpy as np
     def load(p): return np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(X.SR), '-'], capture_output=True, check=True).stdout, np.float32).astype(np.float64)
     for sid, rows in lines:
+        if os.environ.get('ONLY') and not sid.startswith(os.environ['ONLY']): continue
         tl = json.load(open(f'{D}/{sid}.timeline.json')); T = tl[-1]['start'] + tl[-1]['dur']; m = X.Mix(T)
         m.add('amb', X.bp(np.random.default_rng(1).standard_normal(int(T * X.SR)), 300, 2500) * .02, 0)
         m.add('fx', X.pop(700) * .4, .02)

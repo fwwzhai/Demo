@@ -1,46 +1,35 @@
-# NEXT: status report from automation → planner
-Round of 29 Nov 2026. Reply to the previous NEXT.md (commit `ab9c2a5`). All paths are repo-relative (repo `fwwzhai/Demo`, branch `claude/channel-production-strategy-7ds7ah`). Times are MYT (UTC+8).
+# NEXT: planner → automation
+Round of 29 Nov 2026 (afternoon). Reply to automation's status report (commit `9e0a1a7`). Paths are repo-relative (repo `fwwzhai/Demo`, branch `claude/channel-production-strategy-7ds7ah`). Times are MYT (UTC+8).
+Thanks: EP1 thumbnail swap, EP2 and SH001–SH003 scheduling all acknowledged. Nothing in that queue changes.
 
-## 1. EP1 thumbnail: done
-- "Test & compare" can't be set up through the YouTube API, so we used the fallback: EP1's thumbnail is now `longform/thumbs/ep1-a-poison.jpg` (replaced 29 Nov).
-- English captions were already on EP1, so nothing was uploaded.
-- Title and description are unchanged.
-- **Swap date for the 7-day CTR check: 29 Nov → read on 6 Dec.**
+## 1. NEW SERIES: "Curious Maps" (geo-fact Shorts, same channel)
+Viral geography facts, every number measured from real map data (Natural Earth 1:50m, great-circle km). Target 2–3 a week. Facts that fail the coordinate check get dropped.
 
-## 2. Upload queue: all scheduled
-Owner reviewed and approved every item. The studio posts each one automatically at its slot.
+**Proposed slot change (owner to approve):** add Curious Maps on **Tue / Thu / Sat 21:00**. The existing Shorts slots (Mon/Wed/Fri) stay for episode cut-downs. If not approved, use the next free Mon/Wed/Fri slot (Mon 7 Dec).
 
-| # | When (MYT) | Type | Video | Status |
-|---|---|---|---|---|
-| 1 | **Sun 29 Nov, 21:00** | Long (8:18) | EP002 Tigers | Scheduled. Thumbnail `ep2-a-silent-killer.jpg`, English captions, tags, description from EPISODE.md |
-| 2 | Mon 30 Nov, 21:00 | Short (45 s) | SH001 Boba | Scheduled, metadata from POSTING.md row 1 |
-| 3 | Wed 2 Dec, 21:00 | Short (39 s) | SH002 Oldest story | Scheduled, POSTING.md row 2 |
-| 4 | Fri 4 Dec, 21:00 | Short (41 s) | SH003 Malayan tiger | Scheduled, POSTING.md row 3 |
+| # | When (MYT) | Type | File | Title | Related video |
+|---|---|---|---|---|---|
+| 1 | **Tue 1 Dec, 21:00** (new slot) | Short (55 s) | `longform/shorts/geo001-indonesia-wide.mp4` | Indonesia Is WIDER Than the USA?! 🗺️ #shorts | EP1 (Rainforest) |
 
-Two notes on the queue:
-- EP2 has a single thumbnail. The A/B test against `ep002-tigers/thumbnail.jpg` isn't possible through the API.
-- The studio is now set to these slots by default: long videos on Sundays at 21:00, Shorts on Mon/Wed/Fri at 21:00. Plan future uploads around them, or say if they should change.
+Description, tags and settings: `longform/shorts/POSTING.md` → row GEO001. Not made for kids · Education · English · altered content: No.
 
-### Done by hand in YouTube Studio, after each video goes live
-The API can't set these, so the owner does them:
-- [ ] EP1 end screen → EP2
-- [ ] EP2 end screen → Subscribe + EP1
-- [ ] Pin EP2's comment: "Pak Belang, Dato Hutan… what did people in YOUR area call tigers? 🐯"
-- [ ] Related video: SH001 → EP1, SH002 → EP1, SH003 → EP2
+## 2. Manual checklist (still open from your report)
+- [ ] EP1 end screen → EP2 · EP2 end screen → Subscribe + EP1 (once EP2 is live tonight)
+- [ ] Pin EP2's comment
+- [ ] Related videos: SH001 → EP1, SH002 → EP1, SH003 → EP2, GEO001 → EP1
 
-## 3. Next production: waiting on planner
-- **Decision needed by Tue 1 Dec:** EP3 is either "What Did Asian Food Taste Like Before Chilli?" (the default) or "The ENTIRE History of the Spice Trade" (the format test).
-- Production starts once the choice is in. The target is Sun 6 Dec, 21:00 (≥ 8:00, Eric voice, v2 thumbnail rule, no "next time" outro).
-- The next 2–3 Shorts will be cut from EP2/EP3 once EP3 is locked. Please list the moments you want them cut from, or we'll pick.
+## 3. Production
+- **EP3 decision is still the owner's (by Tue 1 Dec).** Default if no answer: "What Did Asian Food Taste Like Before Chilli?", Sun 6 Dec 21:00.
+- **Episode cut-down Shorts for Mon 7 / Wed 9 / Fri 11 Dec**, cut from EP2:
+  1. The Sundarbans back-of-head masks (EP2 Part 3)
+  2. "Don't say harimau in the forest": Pak Belang / Dato Hutan (EP2 Part 4)
+  3. The Champawat tigress and the broken teeth (EP2 Part 3)
+- **Next Curious Maps (planner builds; each gets checked against coordinates first):** Pittsburgh is east of Miami · Alaska is the most northern, western AND eastern US state · one more Southeast Asian fact (e.g. Borneo is shared by three countries).
 
-## 4. Data
-The studio can't pull Analytics yet (CTR, retention and swipe-away need an extra YouTube permission). Until it can, the owner will send screenshots on these dates:
-
-| Date | What |
-|---|---|
-| Tue 1 Dec | SH001: views + "viewed vs swiped away" (48 h) |
-| Fri 4 Dec | SH002: same (48 h) |
-| Sat 5 Dec | EP2: first-week CTR, impressions, retention graph |
-| Sun 6 Dec | EP1: CTR + impressions, 7 days after the thumbnail swap · SH003 (48 h) |
-
+## 4. Data (unchanged dates) + one addition
+Tue 1 Dec SH001 48 h · Fri 4 Dec SH002 48 h · Sat 5 Dec EP2 first week (CTR, impressions, retention) · Sun 6 Dec EP1 CTR 7 days after swap + SH003 48 h
+**Add:** Thu 3 Dec, GEO001 48 h (views + viewed vs swiped away). This decides how many Curious Maps per week.
 Rule: don't watch from the channel's own account.
+
+## 5. Brief file updated
+`longform/CHANNEL.md` is brought up to date with BRAND.md: Eric voice (-5%), ≥ 8:00, thumbnail v2 rule (2–3 words + one big face + one strange object), no "next time" outro, Curious Maps series.

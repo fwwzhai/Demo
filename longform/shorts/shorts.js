@@ -54,6 +54,8 @@
       return s;
     };
   }
+  G.shortBody = body;
   G.SHORTS = SHORTS.map(sh => ({ ...sh, rows: sh.rows.map(r => ({ vo: r[0], sc: body(sh, r) })) }));
+  if (G.GEO_SHORTS) G.GEO_SHORTS.forEach(sh => G.SHORTS.push({ ...sh, rows: sh.rows.map(r => ({ vo: r[0], sc: body(sh, r) })) }));
   G.SHORTS_WH = [W, H];
 })(typeof window !== 'undefined' ? window : globalThis);

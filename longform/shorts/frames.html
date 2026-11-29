@@ -3,9 +3,9 @@
 <body><div id="out"></div><script src="../ink.js"></script>
 <script src="../ep001-rainforest/episode.js"></script><script>window.EP1 = EP;</script>
 <script src="../ep002-tigers/episode.js"></script><script>window.EP2 = EP;</script>
-<script src="shorts.js"></script><script>
-const [W, H] = SHORTS_WH, out = document.getElementById('out');
-SHORTS.forEach(sh => sh.rows.forEach((r, i) => { try {
+<script src="../geo/world.js"></script><script src="../geo/geo.js"></script><script src="../geo/geoshorts.js"></script><script src="shorts.js"></script><script>
+const [W, H] = SHORTS_WH, out = document.getElementById('out'), ONLY = new URLSearchParams(location.search).get('only');
+SHORTS.filter(sh => !ONLY || sh.id.startsWith(ONLY)).forEach(sh => sh.rows.forEach((r, i) => { try {
   out.insertAdjacentHTML('beforeend', `<div class="f" id="${sh.id}_${String(i).padStart(2, '0')}">${Ink.frame('kopi', 300 + i, W, H, r.sc)}</div>`);
 } catch (e) { console.error('ROW', sh.id, i, e.stack.split('\n')[1]); } }));
 window.READY = true;

@@ -12,3 +12,12 @@ Descriptions (paste):
 2. Leang Karampuang, Sulawesi: narrative cave art at least 51,200 years old. Source: Oktaviana et al. 2024, Nature. #history #indonesia #archaeology
 3. ~3,000 Malayan tigers in the 1950s, fewer than 150 today (National Tiger Survey 2016–2020). #harimaumalaya #malaysia #tiger #wildlife
 Settings: not made for kids · Education · no music needed (VO + soft bed already mixed).
+
+## Curious Maps series
+| ID | File | Title | Related video |
+|---|---|---|---|
+| GEO001 | geo001-indonesia-wide.mp4 (55 s) | Indonesia Is WIDER Than the USA?! 🗺️ #shorts | EP1 |
+
+GEO001 description (paste):
+Tip to tip, Indonesia stretches about 5,300 km (Sumatra to the Papua border); the mainland US is about 4,300 km coast to coast. Most world maps use the Mercator projection, which stretches places far from the equator. Measured as great-circle distance between each country's westernmost and easternmost points in Natural Earth 1:50m data. #indonesia #geography #maps #curiousmaps #shorts
+Rebuild a geo short: `python3 tts_mix.py tts && node ../shoot.js frames.html frames 1.3 "?only=geo" && ONLY=geo node build.js && ONLY=geo python3 tts_mix.py mix`
