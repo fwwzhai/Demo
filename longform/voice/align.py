@@ -18,7 +18,7 @@ def num2words(n, to='cardinal'): return year(n) if to == 'year' else card(n)
 a = argparse.ArgumentParser(); a.add_argument('rec'); a.add_argument('lines'); a.add_argument('--out', required=True)
 a.add_argument('--prefix', default=''); a.add_argument('--digits', type=int, default=3); a.add_argument('--start', type=int, default=0)
 A = a.parse_args(); os.makedirs(A.out, exist_ok=True)
-CLEAN = 'highpass=f=80,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5:LRA=9'
+CLEAN = 'highpass=f=90,arnndn=m=' + os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models', 'sh.rnnn') + ':mix=0.95,afftdn=nf=-30:nr=12,agate=threshold=0.02:ratio=3:attack=5:release=120,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5:LRA=9'  # RNNoise (fan/aircon) + gate
 lines = json.load(open(A.lines))
 # words the US dictionary lacks -> phonetic stand-ins (only used for alignment, never shown)
 SUBS = {'niah': 'nee ah', 'sarawak': 'sa ra wack', 'champawat': 'champ a what', 'sundarbans': 'sun der bans', 'bonbibi': 'bon bee bee', 'harimau': 'harry mow',

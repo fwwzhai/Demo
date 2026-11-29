@@ -5,7 +5,7 @@
 import sys, os, re, subprocess, argparse
 a = argparse.ArgumentParser(); a.add_argument('files', nargs='+'); a.add_argument('--out', required=True); a.add_argument('--prefix', default=''); a.add_argument('--n', type=int, required=True); a.add_argument('--start', type=int, default=0)
 A = a.parse_args(); os.makedirs(A.out, exist_ok=True)
-CLEAN = 'highpass=f=80,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5:LRA=9'
+CLEAN = 'highpass=f=90,arnndn=m=' + os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models', 'sh.rnnn') + ':mix=0.95,afftdn=nf=-30:nr=12,agate=threshold=0.02:ratio=3:attack=5:release=120,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5:LRA=9'  # RNNoise (fan/aircon) + gate
 def run(*c): return subprocess.run(c, capture_output=True, text=True, check=True)
 def dur(p): return float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p).stdout)
 def export(src, ss, to, k):

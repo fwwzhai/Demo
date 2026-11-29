@@ -9,7 +9,7 @@ def load(p):
     return np.frombuffer(raw, np.float32).astype(np.float64)
 rng = np.random.default_rng(3)
 def birds(d):                                      # sparse chirps over a soft leaf-noise bed
-    out = X.bp(rng.standard_normal(int(d * SR)), 300, 2500) * .02; t = .5
+    out = np.zeros(int(d * SR)); t = .5  # no hiss bed (sounded like a fan)
     while t < d - 1:
         f = 2400 + rng.random() * 1800
         for k in range(rng.integers(2, 5)):

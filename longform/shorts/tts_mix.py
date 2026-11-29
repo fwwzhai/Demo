@@ -17,7 +17,6 @@ else:
     for sid, rows in lines:
         if os.environ.get('ONLY') and not sid.startswith(os.environ['ONLY']): continue
         tl = json.load(open(f'{D}/{sid}.timeline.json')); T = tl[-1]['start'] + tl[-1]['dur']; m = X.Mix(T)
-        m.add('amb', X.bp(np.random.default_rng(1).standard_normal(int(T * X.SR)), 300, 2500) * .02, 0)
         m.add('fx', X.pop(700) * .4, .02)
         for r in tl: m.add('talk', load(f"{D}/vo/{sid}_{r['i']:02d}.mp3") * 1.8, r['start'] + .1)
         m.render(f'{D}/{sid}.m4a')
