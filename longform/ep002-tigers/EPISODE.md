@@ -1,5 +1,5 @@
 # EP002: Why Ancient People Feared Tigers More Than Anything
-Style B Kopi Paper (Curious Anyway) · 16:9 · voice en-US-EricNeural (-3%) · no "next time" outro (channel rule)
+Style B Kopi Paper (Curious Anyway) · 16:9 · voice: OWNER (recorded 29 Nov, cut with ../voice/align.py, RNNoise clean-up) · no "next time" outro (channel rule)
 Pattern: DANGER · Structure: cold open → 6 parts → recap → sign-off · Malaysian gut-punch: <150 Malayan tigers left.
 Rebuild everything: `./run.sh` (VO → frames → timeline → video → mix → final mp4 + thumbnail).
 
@@ -11,13 +11,13 @@ Rebuild everything: `./run.sh` (VO → frames → timeline → video → mix →
 For thousands of years, the most feared animal across Asia wasn't a lion or a bear. It was the tiger: silent, invisible in the shadows, and sometimes hunting people. Here's why ancient people feared tigers so much, how they survived living beside them, and the twist at the end of the story.
 
 0:00 Would you see it coming?
-0:29 Part 1. Tigers were everywhere
-1:22 Part 2. Why tigers were worse than lions
-2:27 Part 3. The man-eaters
-4:16 Part 4. Don't say its name
+0:34 Part 1. Tigers were everywhere
+1:27 Part 2. Why tigers were worse than lions
+2:25 Part 3. The man-eaters
+4:19 Part 4. Don't say its name
 5:26 Part 5. From monster, to god
-6:24 Part 6. Who's afraid now?
-7:49 So why did they fear tigers?
+6:20 Part 6. Who's afraid now?
+7:44 So why did they fear tigers?
 
 Stay curious. Ask anyway.
 

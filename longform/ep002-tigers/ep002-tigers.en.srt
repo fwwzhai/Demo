@@ -1,471 +1,523 @@
 1
-00:00:00,180 --> 00:00:04,463
-Imagine you're walking home through the forest at dusk.
+00:00:00,180 --> 00:00:04,867
+Picture this. You're walking home through the forest.
 
 2
-00:00:04,513 --> 00:00:07,299
-You won't hear it. You won't see it.
+00:00:04,917 --> 00:00:08,175
+It's getting dark. You won't hear it.
 
 3
-00:00:07,349 --> 00:00:11,002
-The animal that gets you will come from behind.
+00:00:08,225 --> 00:00:12,465
+You won't see it. And the thing that gets you...
 
 4
-00:00:11,502 --> 00:00:16,359
-For most of human history across Asia, that animal was the tiger.
+00:00:12,515 --> 00:00:14,074
+comes from behind.
 
 5
-00:00:16,409 --> 00:00:20,284
-And people feared it more than almost anything else.
+00:00:15,074 --> 00:00:20,323
+For most of human history, across Asia, that thing was the tiger.
 
 6
-00:00:20,784 --> 00:00:23,612
-So why were tigers so terrifying?
+00:00:20,373 --> 00:00:25,296
+And people feared it more than almost anything else on Earth.
 
 7
-00:00:23,662 --> 00:00:28,234
-And how did people manage to live right next to them?
+00:00:26,296 --> 00:00:28,710
+So what made tigers so terrifying?
 
 8
-00:00:28,284 --> 00:00:29,542
-Let's find out.
+00:00:28,760 --> 00:00:32,478
+And how on earth did people live right next to them?
 
 9
-00:00:30,042 --> 00:00:34,072
-Part one. Tigers were everywhere.
+00:00:32,528 --> 00:00:33,782
+Let's get into it.
 
 10
-00:00:34,822 --> 00:00:38,353
-Today, wild tigers survive in scattered patches.
+00:00:34,782 --> 00:00:37,660
+Part one. Tigers were everywhere.
 
 11
-00:00:38,403 --> 00:00:43,352
-But not that long ago, their range stretched from eastern Turkey to
+00:00:38,960 --> 00:00:42,707
+Today, wild tigers hang on in scattered patches.
 
 12
-00:00:43,402 --> 00:00:47,455
-the Russian Far East, and south all the way to Java and
+00:00:42,757 --> 00:00:47,611
+But not that long ago, their range ran from eastern Turkey all
 
 13
-00:00:47,505 --> 00:00:47,828
-Bali.
+00:00:47,661 --> 00:00:51,882
+the way to the Russian Far East, and south to Java and
 
 14
-00:00:48,328 --> 00:00:50,826
-There's even a mystery in Borneo.
+00:00:51,932 --> 00:00:52,278
+Bali.
 
 15
-00:00:50,876 --> 00:00:53,373
-Today, Borneo has no wild tigers.
+00:00:53,278 --> 00:00:55,746
+And here's a mystery for you.
 
 16
-00:00:53,423 --> 00:00:59,241
-But archaeologists found tiger remains in Niah Cave, in Sarawak, including a
+00:00:55,796 --> 00:00:58,524
+Borneo has no wild tigers today.
 
 17
-00:00:59,291 --> 00:01:04,259
-bone dated to somewhere between ten and a half thousand and three
+00:00:58,574 --> 00:01:05,557
+Zero. But in Niah Cave, in Sarawak, archaeologists found tiger remains, including
 
 18
-00:01:04,309 --> 00:01:05,726
-thousand years ago.
+00:01:05,607 --> 00:01:11,114
+a bone dated somewhere between ten and a half thousand and three
 
 19
-00:01:06,226 --> 00:01:09,676
-So tigers once prowled Borneo too.
+00:01:11,164 --> 00:01:12,764
+thousand years ago.
 
 20
-00:01:09,726 --> 00:01:14,720
-And then they vanished. Nobody knows exactly why.
+00:01:13,764 --> 00:01:17,175
+So tigers once prowled Borneo too.
 
 21
-00:01:15,220 --> 00:01:18,923
-Borneo still has the biawak, though.
+00:01:17,225 --> 00:01:22,162
+Then they vanished. And nobody knows exactly why.
 
 22
-00:01:18,973 --> 00:01:22,154
-So... not exactly a fair trade.
+00:01:23,162 --> 00:01:24,924
+Borneo kept the biawak, though.
 
 23
-00:01:22,654 --> 00:01:27,476
-Part two. Why tigers were worse than lions.
+00:01:24,974 --> 00:01:26,736
+So... not exactly a fair trade.
 
 24
-00:01:28,226 --> 00:01:31,760
-Lions mostly live in open country, in groups.
+00:01:27,736 --> 00:01:31,118
+Part two. Why tigers were worse than lions.
 
 25
-00:01:31,810 --> 00:01:34,150
-You can often see them coming.
+00:01:32,418 --> 00:01:35,608
+Lions mostly live out in the open, in groups.
 
 26
-00:01:34,200 --> 00:01:39,566
-Tigers usually hunt alone, in thick forest and long grass, where you
+00:01:35,658 --> 00:01:37,912
+You can usually see them coming.
 
 27
-00:01:39,616 --> 00:01:42,672
-can't see more than a few metres ahead.
+00:01:37,962 --> 00:01:42,664
+Tigers? They hunt alone, in thick forest and tall grass, where you
 
 28
-00:01:43,172 --> 00:01:48,460
-And those stripes? In shadows and long grass, they break up the
+00:01:42,714 --> 00:01:45,472
+can't see more than a few metres ahead.
 
 29
-00:01:48,510 --> 00:01:54,306
-tiger's outline. A huge orange cat becomes surprisingly hard to spot.
+00:01:46,472 --> 00:01:50,777
+And those stripes? In shadow and long grass, they break up the
 
 30
-00:01:54,806 --> 00:02:00,657
-Tigers are ambush hunters. They creep in close, then strike from behind,
+00:01:50,827 --> 00:01:53,586
+tiger's outline. A massive orange cat...
 
 31
-00:02:00,707 --> 00:02:05,411
-usually at the neck. By the time you know it's there, it's
+00:01:53,636 --> 00:01:55,974
+becomes surprisingly hard to spot.
 
 32
-00:02:05,461 --> 00:02:06,804
-already too late.
+00:01:56,974 --> 00:02:00,279
+Tigers are ambush hunters. They creep in close.
 
 33
-00:02:07,304 --> 00:02:12,091
-A big male tiger can weigh well over two hundred kilograms.
+00:02:00,329 --> 00:02:03,847
+Then they strike from behind, usually at the neck.
 
 34
-00:02:12,141 --> 00:02:16,518
-Against that, a person with a spear had very bad odds.
+00:02:03,897 --> 00:02:06,274
+By the time you know it's there...
 
 35
-00:02:17,018 --> 00:02:20,825
-Tigers are the biggest cats alive today.
+00:02:06,324 --> 00:02:07,844
+it's already too late.
 
 36
-00:02:20,875 --> 00:02:22,560
-Bigger than lions.
+00:02:08,844 --> 00:02:12,128
+A big male can weigh well over two hundred kilos.
 
 37
-00:02:23,060 --> 00:02:27,090
-And no. You cannot outrun one.
+00:02:12,178 --> 00:02:14,441
+Now picture yourself with a spear.
 
 38
-00:02:27,590 --> 00:02:31,332
-Part three. The man-eaters.
+00:02:14,491 --> 00:02:15,802
+Yeah. Very bad odds.
 
 39
-00:02:32,082 --> 00:02:37,074
-Most tigers avoid people. Humans aren't their normal food.
+00:02:16,802 --> 00:02:19,185
+Tigers are the biggest cats alive today.
 
 40
-00:02:37,124 --> 00:02:43,334
-But every so often, a tiger starts hunting humans, and history remembers
+00:02:19,235 --> 00:02:20,280
+Bigger than lions.
 
 41
-00:02:43,384 --> 00:02:44,464
-those tigers.
+00:02:21,280 --> 00:02:24,446
+And no. You cannot outrun one.
 
 42
-00:02:44,964 --> 00:02:49,745
-The most infamous was the Champawat tigress, in Nepal and northern India.
+00:02:25,446 --> 00:02:27,124
+Part three. The man-eaters.
 
 43
-00:02:49,795 --> 00:02:54,510
-She is blamed for around four hundred and thirty-six deaths, the highest
+00:02:28,424 --> 00:02:30,463
+Now, most tigers avoid people.
 
 44
-00:02:54,560 --> 00:02:59,275
-number attributed to a single tiger, although early counts like this are
+00:02:30,513 --> 00:02:32,412
+We're not their normal food.
 
 45
-00:02:59,325 --> 00:03:00,202
-hard to check.
+00:02:32,462 --> 00:02:35,893
+But every so often, a tiger starts hunting humans.
 
 46
-00:03:00,702 --> 00:03:05,876
-In 1907, a hunter named Jim Corbett finally tracked her down.
+00:02:35,943 --> 00:02:38,190
+And history remembers those ones.
 
 47
-00:03:05,926 --> 00:03:08,788
-And what he found explained a lot.
+00:02:39,190 --> 00:02:44,796
+The most infamous? The Champawat tigress, in Nepal and northern India.
 
 48
-00:03:09,288 --> 00:03:14,570
-Her teeth were broken. Corbett came to believe that many man-eaters were
+00:02:44,846 --> 00:02:50,695
+She's blamed for around four hundred and thirty-six deaths, the most ever
 
 49
-00:03:14,620 --> 00:03:19,533
-injured or old: tigers that could no longer catch fast, strong prey
+00:02:50,745 --> 00:02:52,715
+pinned on a single tiger.
 
 50
-00:03:19,583 --> 00:03:21,310
-like deer and wild pigs.
+00:02:52,765 --> 00:02:57,644
+Though, to be fair, early counts like that are hard to check.
 
 51
-00:03:21,810 --> 00:03:26,344
-And a human? Slow, no claws, no horns.
+00:02:58,644 --> 00:03:04,375
+In 1907, a hunter named Jim Corbett finally tracked her down.
 
 52
-00:03:26,394 --> 00:03:30,928
-Sadly, the easiest meal in the forest.
+00:03:04,425 --> 00:03:07,882
+And what he found... explained a lot.
 
 53
-00:03:31,428 --> 00:03:37,200
-In the Sundarbans, the huge mangrove forest between India and Bangladesh, attacks
+00:03:08,882 --> 00:03:15,198
+Her teeth were broken. Corbett came to believe many man-eaters were injured
 
 54
-00:03:37,250 --> 00:03:40,363
-on people have been a problem for centuries.
+00:03:15,248 --> 00:03:20,885
+or old. Tigers that just couldn't catch fast, strong prey like deer
 
 55
-00:03:40,413 --> 00:03:45,970
-Fishermen, woodcutters and honey collectors work right inside tiger territory.
+00:03:20,935 --> 00:03:22,752
+and wild pigs anymore.
 
 56
-00:03:46,470 --> 00:03:50,731
-So in the late 1980s, officials tried something clever.
+00:03:23,752 --> 00:03:26,261
+And a human? Slow. No claws.
 
 57
-00:03:50,781 --> 00:03:56,140
-Since tigers attack from behind, workers wore face masks on the backs
+00:03:26,311 --> 00:03:30,830
+No horns. Sadly... the easiest meal in the forest.
 
 58
-00:03:56,190 --> 00:03:57,316
-of their heads.
+00:03:31,830 --> 00:03:37,440
+Over in the Sundarbans, the huge mangrove forest between India and Bangladesh,
 
 59
-00:03:57,816 --> 00:04:02,276
-Early news reports were promising: for a while, no one wearing a
+00:03:37,490 --> 00:03:41,213
+attacks on people have been a problem for centuries.
 
 60
-00:04:02,326 --> 00:04:07,350
-mask was reported killed. But later accounts say the attacks carried on,
+00:03:41,263 --> 00:03:47,380
+Fishermen, woodcutters, honey collectors... all working right inside tiger territory.
 
 61
-00:04:07,400 --> 00:04:11,014
-and some say the tigers simply worked out the trick.
+00:03:48,380 --> 00:03:52,964
+So in the late 1980s, officials tried something clever.
 
 62
-00:04:11,514 --> 00:04:16,336
-Tigers, one. Humans, zero.
+00:03:53,014 --> 00:03:55,744
+Tigers attack from behind, right?
 
 63
-00:04:16,836 --> 00:04:20,722
-Part four. Don't say its name.
+00:03:55,794 --> 00:03:58,187
+So workers wore face masks...
 
 64
-00:04:21,472 --> 00:04:27,035
-So how did ordinary villagers live next to tigers for thousands of
+00:03:58,237 --> 00:04:00,546
+on the backs of their heads.
 
 65
-00:04:27,085 --> 00:04:29,246
-years? Partly, with rules.
+00:04:01,546 --> 00:04:04,504
+And early news reports were promising.
 
 66
-00:04:29,746 --> 00:04:34,729
-In many Malay communities, it was taboo to say the word 'harimau'
+00:04:04,554 --> 00:04:08,857
+For a while, nobody wearing a mask was reported killed.
 
 67
-00:04:34,779 --> 00:04:39,143
-in the forest. The fear was that the tiger might hear its
+00:04:08,907 --> 00:04:12,498
+But later accounts say the attacks carried on.
 
 68
-00:04:39,193 --> 00:04:40,304
-name, and come.
+00:04:12,548 --> 00:04:16,376
+Some say the tigers simply figured out the trick.
 
 69
-00:04:40,804 --> 00:04:44,602
-Instead, people used respectful names.
+00:04:17,376 --> 00:04:19,078
+Tigers, one. Humans, zero.
 
 70
-00:04:44,652 --> 00:04:51,386
-Pak Belang: Mister Stripes. Or Dato Hutan: the elder of the forest.
+00:04:20,078 --> 00:04:22,644
+Part four. Don't say its name.
 
 71
-00:04:51,886 --> 00:04:57,334
-Similar naming taboos turn up elsewhere in the region too, including among
+00:04:23,944 --> 00:04:28,899
+So how did ordinary villagers live next to tigers for thousands of
 
 72
-00:04:57,384 --> 00:04:58,820
-the Iban of Sarawak.
+00:04:28,949 --> 00:04:31,022
+years? Partly... with rules.
 
 73
-00:04:59,320 --> 00:05:04,234
-Add a few simple village rules: don't wander alone at dusk.
+00:04:32,022 --> 00:04:36,557
+In many Malay communities, you did not say the word 'harimau' in
 
 74
-00:05:04,284 --> 00:05:07,432
-Walk in groups. Keep the fire burning.
+00:04:36,607 --> 00:04:40,711
+the forest. The fear was, the tiger might hear its name...
 
 75
-00:05:07,482 --> 00:05:13,742
-Folklore that sounds like superstition often worked like a survival manual.
+00:04:40,761 --> 00:04:41,356
+and come.
 
 76
-00:05:14,242 --> 00:05:19,314
-And then there were the weretigers, harimau jadian: people said to turn
+00:04:42,356 --> 00:04:45,270
+Instead, people used respectful names.
 
 77
-00:05:19,364 --> 00:05:23,859
-into tigers at night. A story that may also have kept children,
+00:04:45,320 --> 00:04:48,546
+Pak Belang. Mister Stripes. Or Dato Hutan.
 
 78
-00:05:23,909 --> 00:05:26,528
-and adults, close to home after dark.
+00:04:48,596 --> 00:04:50,418
+The elder of the forest.
 
 79
-00:05:27,028 --> 00:05:31,562
-Part five. From monster, to god.
+00:04:51,418 --> 00:04:55,617
+And similar naming taboos turn up elsewhere in the region too, including
 
 80
-00:05:32,312 --> 00:05:36,977
-In the Sundarbans, many forest workers pray at shrines to Bonbibi, a
+00:04:55,667 --> 00:04:57,152
+among the Iban of Sarawak.
 
 81
-00:05:37,027 --> 00:05:42,107
-forest goddess believed to protect people from tigers, before they go into
+00:04:58,152 --> 00:05:00,834
+Then add a few simple village rules.
 
 82
-00:05:42,157 --> 00:05:42,870
-the forest.
+00:05:00,884 --> 00:05:02,883
+Don't wander alone at dusk.
 
 83
-00:05:43,370 --> 00:05:48,405
-In Korea's founding myth, a tiger and a bear both wanted to
+00:05:02,933 --> 00:05:05,766
+Walk in groups. Keep the fire burning.
 
 84
-00:05:48,455 --> 00:05:51,077
-become human. The bear made it.
+00:05:05,816 --> 00:05:11,230
+Stuff that sounds like superstition often worked like a survival manual.
 
 85
-00:05:51,127 --> 00:05:57,024
-The tiger gave up. Tigers still appear everywhere in Korean folk art.
+00:05:12,230 --> 00:05:15,281
+And of course, there were the weretigers.
 
 86
-00:05:57,524 --> 00:06:02,679
-And in Malay tradition, some tigers were believed to be keramat: sacred
+00:05:15,331 --> 00:05:19,592
+Harimau jadian. People said to turn into tigers at night.
 
 87
-00:06:02,729 --> 00:06:05,538
-guardians of a forest, or of a village.
+00:05:19,642 --> 00:05:23,978
+A story that may also have kept kids, and adults, close to
 
 88
-00:06:06,038 --> 00:06:09,977
-And the tiger is one of the twelve animals of the Chinese
+00:05:24,028 --> 00:05:25,188
+home after dark.
 
 89
-00:06:10,027 --> 00:06:12,636
-zodiac, a symbol of courage and power.
+00:05:26,188 --> 00:05:28,778
+Part five. From monster, to god.
 
 90
-00:06:13,136 --> 00:06:16,683
-Across Asia, people did something very human.
+00:05:30,078 --> 00:05:34,829
+In the Sundarbans, many forest workers pray at shrines to Bonbibi, a
 
 91
-00:06:16,733 --> 00:06:21,960
-They took the thing they feared most, and turned it into something
+00:05:34,879 --> 00:05:40,195
+forest goddess believed to protect people from tigers, before they head into
 
 92
-00:06:22,010 --> 00:06:24,198
-to respect. Even to worship.
+00:05:40,245 --> 00:05:40,972
+the forest.
 
 93
-00:06:24,698 --> 00:06:28,680
-Part six. Who's afraid now?
+00:05:41,972 --> 00:05:46,093
+In Korea's founding myth, a tiger and a bear both wanted to
 
 94
-00:06:29,430 --> 00:06:34,988
-Here's the twist. About a century ago, there were roughly a hundred
+00:05:46,143 --> 00:05:48,285
+become human. The bear made it.
 
 95
-00:06:35,038 --> 00:06:37,750
-thousand wild tigers across Asia.
+00:05:48,335 --> 00:05:53,022
+The tiger... gave up. And tigers still show up everywhere in Korean
 
 96
-00:06:37,800 --> 00:06:42,604
-By 2010, only around three thousand two hundred were left.
+00:05:53,072 --> 00:05:53,658
+folk art.
 
 97
-00:06:43,104 --> 00:06:49,533
-Conservation has helped. In 2023, the Global Tiger Forum estimated about five
+00:05:54,658 --> 00:05:59,196
+Back home, in Malay tradition, some tigers were believed to be keramat.
 
 98
-00:06:49,583 --> 00:06:52,225
-and a half thousand wild tigers.
+00:05:59,246 --> 00:06:02,168
+Sacred guardians of a forest, or of a village.
 
 99
-00:06:52,275 --> 00:06:57,358
-Still, that's only a small fraction of what there used to be.
+00:06:03,168 --> 00:06:06,833
+And the tiger is one of the twelve animals of the Chinese
 
 100
-00:06:57,858 --> 00:07:00,160
-And some are gone for good.
+00:06:06,883 --> 00:06:09,310
+zodiac. A symbol of courage and power.
 
 101
-00:07:00,210 --> 00:07:02,426
-The Bali tiger is extinct.
+00:06:10,310 --> 00:06:13,377
+Across Asia, people did something very human.
 
 102
-00:07:02,476 --> 00:07:08,176
-The Javan and Caspian tigers are officially listed as extinct too.
+00:06:13,427 --> 00:06:16,078
+They took the thing they feared most...
 
 103
-00:07:08,676 --> 00:07:13,748
-Here in Malaysia, there were around three thousand tigers in the 1950s.
+00:06:16,128 --> 00:06:18,848
+and turned it into something to respect.
 
 104
-00:07:13,798 --> 00:07:19,520
-Malaysia's National Tiger Survey estimated fewer than one hundred and fifty left
+00:06:18,898 --> 00:06:19,956
+Even to worship.
 
 105
-00:07:19,570 --> 00:07:20,386
-in the wild.
+00:06:20,956 --> 00:06:23,210
+Part six. Who's afraid now?
 
 106
-00:07:20,886 --> 00:07:25,383
-And that hurts, because the tiger is Malaysia's national animal.
+00:06:24,510 --> 00:06:30,251
+Here's the twist. About a century ago, there were roughly a hundred
 
 107
-00:07:25,433 --> 00:07:29,859
-Two tigers stand on the national coat of arms, and the national
+00:06:30,301 --> 00:06:33,103
+thousand wild tigers across Asia.
 
 108
-00:07:29,909 --> 00:07:33,340
-football team is literally called Harimau Malaya.
+00:06:33,153 --> 00:06:37,684
+By 2010? Only around three thousand two hundred left.
 
 109
-00:07:33,840 --> 00:07:40,318
-The biggest threats? Snares, poaching, and forests being cleared.
+00:06:38,684 --> 00:06:45,251
+Conservation has helped. In 2023, the Global Tiger Forum estimated about five
 
 110
-00:07:40,818 --> 00:07:45,090
-For most of history, people feared the tiger in the dark.
+00:06:45,301 --> 00:06:48,001
+and a half thousand wild tigers.
 
 111
-00:07:45,140 --> 00:07:49,336
-Today, the tiger is the one that should be afraid of us.
+00:06:48,051 --> 00:06:52,986
+But that's still a tiny fraction of what there used to be.
 
 112
-00:07:49,836 --> 00:07:53,947
-So why did ancient people fear tigers more than anything?
+00:06:53,986 --> 00:06:56,568
+And some are gone for good.
 
 113
-00:07:53,997 --> 00:07:59,715
-Because they were silent, invisible and powerful, and sometimes they hunted us.
+00:06:56,618 --> 00:07:03,878
+The Bali tiger, extinct. The Javan and Caspian tigers, officially listed as
 
 114
-00:07:59,765 --> 00:08:04,679
-But the people who lived beside them also learned respect, rules and
+00:07:03,928 --> 00:07:05,048
+extinct too.
 
 115
-00:08:04,729 --> 00:08:10,009
-stories. And that's how humans and tigers shared the forest for thousands
+00:07:06,048 --> 00:07:11,111
+And here in Malaysia? Around three thousand tigers in the 1950s.
 
 116
-00:08:10,059 --> 00:08:10,666
-of years.
+00:07:11,161 --> 00:07:16,943
+Our National Tiger Survey estimated fewer than one hundred and fifty left
 
 117
-00:08:11,166 --> 00:08:14,188
-Sources are in the description.
+00:07:16,993 --> 00:07:17,902
+in the wild.
 
 118
-00:08:14,238 --> 00:08:17,260
+00:07:18,902 --> 00:07:22,973
+And that one hurts. Because the tiger is our national animal.
+
+119
+00:07:23,023 --> 00:07:25,472
+Two tigers stand on our coat of arms.
+
+120
+00:07:25,522 --> 00:07:29,052
+Our football team is literally called Harimau Malaya.
+
+121
+00:07:30,052 --> 00:07:33,408
+The biggest threats? Snares. Poaching.
+
+122
+00:07:33,458 --> 00:07:35,738
+And forests being cleared.
+
+123
+00:07:36,738 --> 00:07:39,924
+For most of history, people feared the tiger in the dark.
+
+124
+00:07:39,974 --> 00:07:43,216
+Today... the tiger is the one that should be afraid of us.
+
+125
+00:07:44,216 --> 00:07:47,946
+So why did ancient people fear tigers more than anything?
+
+126
+00:07:47,996 --> 00:07:53,251
+Because they were silent, invisible and powerful, and sometimes, they hunted us.
+
+127
+00:07:53,301 --> 00:07:57,760
+But the people who lived beside them also learned respect, rules and
+
+128
+00:07:57,810 --> 00:08:02,601
+stories. And that's how humans and tigers shared the forest for thousands
+
+129
+00:08:02,651 --> 00:08:03,198
+of years.
+
+130
+00:08:04,198 --> 00:08:06,167
+All the sources are in the description.
+
+131
+00:08:06,217 --> 00:08:07,772
 Stay curious... and ask anyway.

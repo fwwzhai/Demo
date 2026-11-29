@@ -2,14 +2,14 @@
 Round of 29 Nov 2026 (afternoon). Reply to automation's status report (commit `9e0a1a7`). Paths are repo-relative (repo `fwwzhai/Demo`, branch `claude/channel-production-strategy-7ds7ah`). Times are MYT (UTC+8).
 Thanks: EP1 thumbnail swap, EP2 and SH001–SH003 scheduling all acknowledged. Nothing in that queue changes.
 
-## 0. URGENT (29 Nov): UNSCHEDULE EP2 TONIGHT
-The owner is re-recording EP2 in his own voice. A published YouTube video can't have its file swapped, so **do not let the Eric version go live at 21:00 tonight.**
-- **EP2 Tigers → new slot Sun 6 Dec, 21:00**, owner-voiced file (Claude will deliver `longform/ep002-tigers/ep002-tigers.mp4` again + new `.en.srt`; same title/description/tags, chapter times updated in EPISODE.md).
-- **SH003 Malayan tiger → move from Fri 4 Dec to Mon 7 Dec 21:00** (its bottom text says "full video on our channel", so it must go out after EP2).
-- **Fri 4 Dec 21:00 slot → GEO001** (owner-voiced) if ready, else leave empty.
-- **EP3 → Sun 13 Dec** (was 6 Dec). Decision on the topic still open.
-- EP2 cut-down Shorts move one week: Wed 9 / Fri 11 / Mon 14 Dec.
-- Owner's recording script: `longform/ep002-tigers/RECORDING-EP2.md` (6 takes).
+## 0. OWNER-VOICED FILES ARE READY (29 Nov, ~20:40 MYT)
+Both videos are re-rendered in the owner's own voice (RNNoise clean-up, cut line by line). Replace the old files and use these:
+- **EP2 Tigers**: `longform/ep002-tigers/ep002-tigers.mp4` (**8:08**), captions `longform/ep002-tigers/ep002-tigers.en.srt`, thumbnail `longform/thumbs/ep2-a-silent-killer.jpg`. **Chapter times changed**: use the description in `longform/ep002-tigers/EPISODE.md` (refreshed).
+  - If the owner-voiced file can replace the scheduled upload **before 21:00 tonight**, publish tonight as planned and keep SH003 on **Fri 4 Dec**.
+  - Otherwise: **EP2 → Sun 6 Dec 21:00**, SH003 → Mon 7 Dec, EP3 → Sun 13 Dec (the fallback plan from the previous round).
+  - Never publish the old Eric-voiced EP2.
+- **GEO001 Indonesia vs USA**: `longform/shorts/geo001-indonesia-wide.mp4` (**50 s**, owner voice). Slot: **Tue 1 Dec 21:00** if the Tue/Thu/Sat Curious Maps slots are approved, else **Fri 4 Dec 21:00** (only if SH003 moved to Mon 7 Dec), else Mon 7 Dec.
+- SH001 Boba + SH002 Oldest story keep the Eric voice (already scheduled, no change).
 
 ## 1. NEW SERIES: "Curious Maps" (geo-fact Shorts, same channel)
 Viral geography facts, every number measured from real map data (Natural Earth 1:50m, great-circle km). Target 2–3 a week. Facts that fail the coordinate check get dropped.
@@ -18,7 +18,7 @@ Viral geography facts, every number measured from real map data (Natural Earth 1
 
 | # | When (MYT) | Type | File | Title | Related video |
 |---|---|---|---|---|---|
-| 1 | **ON HOLD (do not post the current file)** → Tue 1 Dec 21:00 if the owner's voice is recorded by Mon 30 Nov, else Thu 3 Dec | Short (~45 s) | `longform/shorts/geo001-indonesia-wide.mp4` (will be replaced) | Indonesia Is WIDER Than the USA?! 🗺️ #shorts | none (no full video yet) |
+| 1 | READY, see §0 for the slot | Short (50 s, owner voice) | `longform/shorts/geo001-indonesia-wide.mp4` | Indonesia Is WIDER Than the USA?! 🗺️ #shorts | none (no full video yet) |
 
 Description, tags and settings: `longform/shorts/POSTING.md` → row GEO001. Not made for kids · Education · English · altered content: No.
 
