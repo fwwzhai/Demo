@@ -4,7 +4,7 @@ require('../ink.js'); require('./episode.js');
 const step = process.argv[2] || 'all';
 if (step === 'timeline' || step === 'all') {
   const dur = JSON.parse(fs.readFileSync(D + '/vo/durations.json')); let t = 0;
-  const tl = EP.ROWS.map((r, i) => { const d = Math.max(2.2, dur[i] + (r.sfx === 'whoosh' ? .7 : .45)); const o = { i, start: +t.toFixed(3), dur: +d.toFixed(3), vo: dur[i], sfx: r.sfx || null, cam: r.cam || null }; t += d; return o; });
+  const tl = EP.ROWS.map((r, i) => { const PAD = +(process.env.PAD || .45), d = Math.max(2.2, dur[i] + (r.sfx === 'whoosh' ? PAD + .3 : PAD)); const o = { i, start: +t.toFixed(3), dur: +d.toFixed(3), vo: dur[i], sfx: r.sfx || null, cam: r.cam || null }; t += d; return o; });
   fs.writeFileSync(D + '/timeline.json', JSON.stringify(tl, null, 0)); console.log('total', (t / 60).toFixed(2), 'min');
 }
 if (step === 'video' || step === 'all') (async () => {
